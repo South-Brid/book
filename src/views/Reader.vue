@@ -101,6 +101,7 @@ const next = props.book.lessons[props.index + 1]
       <header class="reader-title">
         <div class="eyebrow">{{ lesson.group }} · {{ lesson.number }}
           <RouterLink v-if="chapter.review" class="review-link" :to="chapter.reviewPath + '#' + lesson.slug">本章汇总</RouterLink>
+          <RouterLink v-if="book.glossary" class="review-link" :to="book.path">查术语与单位</RouterLink>
         </div>
         <h1>{{ lesson.title }}</h1>
         <p>{{ book.author }} · {{ book.edition }} <a v-if="lesson.source" class="tc" :href="lesson.source">原课 {{ lesson.duration }}</a></p>

@@ -1,9 +1,11 @@
 <script setup>
+import { defineAsyncComponent } from 'vue'
 import { groupLessons, totalLength } from '../course'
 
 const props = defineProps({ book: { type: Object, required: true } })
 const groups = groupLessons(props.book)
 const length = totalLength(props.book)
+const Glossary = props.book.glossary && defineAsyncComponent(props.book.glossary)
 </script>
 
 <template>
@@ -13,6 +15,7 @@ const length = totalLength(props.book)
     <h1>{{ book.title }}</h1>
     <p>{{ book.author }} · {{ book.edition }} · {{ book.lessons.length }} 课<template v-if="length"> · {{ length }}</template></p>
   </header>
+  <Glossary v-if="Glossary" :book="book" />
   <div class="catalog">
     <nav v-if="groups.length > 1" class="jump" :aria-label="book.title + '的分组'">
       <a v-for="(group, order) in groups" :key="group.name" :href="'#group-' + (order + 1)">

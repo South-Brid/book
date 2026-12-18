@@ -1,0 +1,73 @@
+.acoustics {
+  --copper: #b74b19;
+  --sea-line: #b8d8dc;
+  --pale: #f2f9f9;
+  --plot: var(--accent);
+}
+.acoustics .source, .acoustics figcaption, .acoustics .footnote {
+  font-size: .88rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.acoustics .source { margin: .5rem 0; }
+.acoustics .source a { overflow-wrap: anywhere; }
+.acoustics .lab {
+  margin: 1.1rem 0;
+  background: var(--surface);
+  border: 1px solid #d3e2e5;
+  border-radius: 16px;
+  padding: clamp(12px, 3vw, 22px);
+  color: var(--deep);
+}
+.reader-content .acoustics > section > figure.lab { max-width: 100%; }
+.acoustics svg { display: block; width: 100%; height: auto; margin-inline: auto; }
+.acoustics svg text { font-family: inherit; font-variant-numeric: tabular-nums; }
+.acoustics figcaption { margin-top: .85rem; }
+.acoustics .controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem .8rem;
+  margin-top: .8rem;
+}
+.acoustics .controls label { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; min-width: 0; }
+.acoustics input[type="range"] { max-width: 100%; min-width: 0; margin: 0; height: 32px; cursor: pointer; accent-color: var(--accent); }
+.acoustics input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.05rem; }
+.acoustics button {
+  font: inherit;
+  font-size: .92rem;
+  line-height: 1.4;
+  padding: .48rem .88rem;
+  min-height: 40px;
+  color: var(--accent);
+  background: white;
+  border: 1px solid var(--sea-line);
+  border-radius: 9px;
+  cursor: pointer;
+}
+.acoustics button:hover { border-color: var(--accent); background: var(--pale); }
+.acoustics button.primary, .acoustics button[aria-pressed="true"] { background: var(--accent); color: white; border-color: var(--accent); }
+.acoustics button:disabled { opacity: .55; cursor: default; }
+.acoustics .metrics { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.acoustics .metrics > div {
+  display: grid; flex: 1 1 auto; gap: .22rem; padding: .5rem .85rem; border-radius: 9px;
+  background: var(--pale); font-variant-numeric: tabular-nums;
+}
+.acoustics .metrics small { color: #426170; font-size: .8rem; }
+.acoustics .lab-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin: 0 0 .6rem; }
+.acoustics .lab-header strong { font-size: 1.07rem; }
+.acoustics .lab-header small { color: var(--muted); }
+.acoustics .options { display: flex; flex-wrap: wrap; gap: .4rem; }
+.acoustics .options button { padding-inline: .72rem; }
+.acoustics .slider { flex: 1 1 15rem; }
+.acoustics .slider input { flex: 1 1 6rem; }
+.reader-content .acoustics .solution-body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media(max-width:540px) {
+  .acoustics .lab { margin-inline: 0; }
+  .acoustics .controls { gap: .5rem; font-size: .92rem; }
+  .acoustics .lesson-example { padding: .9rem; }
+  .acoustics .lesson-example .solution-body { padding-inline: .8rem; }
+  .acoustics .metrics > div { padding: .45rem .6rem; }
+
+  .reader-content .acoustics .solution-body pre { padding: .6rem; font-size: .8rem; }
+}
