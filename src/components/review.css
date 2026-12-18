@@ -1,0 +1,19 @@
+.review-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0 0 24px;background:var(--surface,#fff);font-size:15px;line-height:1.65}
+.review-table caption{text-align:left;font-size:16px;font-weight:700;padding:0 0 8px;color:var(--muted)}
+.review-table th,.review-table td{text-align:left;vertical-align:middle;padding:11px 14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.review-table thead th{background:var(--tint,var(--panel));color:var(--deep,var(--ink));font-size:14px}
+.review-table thead th:first-child{width:20%}
+.review-table thead th:nth-child(2){width:39%}
+.review-table tbody th{background:none}
+.review-table tbody tr:hover{background:var(--paper)}
+.review-table a{color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.review-table a:hover{text-decoration-color:currentColor}
+.review-math>span{display:block;max-width:100%;overflow-x:auto;padding:3px 0;font-size:17px}
+.review-math math{math-style:normal}
+@media(max-width:1050px) and (min-width:801px),(max-width:700px){
+  .review-table,.review-table caption,.review-table tbody,.review-table tr,.review-table th,.review-table td{display:block}
+  .review-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .review-table tbody th{padding:12px 14px 4px;border:0}
+  .review-table .review-math{padding:0 14px;border:0}
+  .review-table td:last-child{padding:4px 14px 12px}
+}

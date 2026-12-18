@@ -1,0 +1,29 @@
+.electronics h2, .electronics th { text-wrap: balance; }
+.electronics .definition > p:first-child { margin-top: 0; }
+.electronics .definition > p:last-child { margin-bottom: 0; }
+.electronics .reference, .electronics .schematic figcaption {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.electronics table {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  border-spacing: 0;
+  background: var(--surface);
+}
+.electronics :is(th, td) { padding: 10px 6px; text-align: center; }
+.electronics thead th { color: var(--deep); background: var(--tint); }
+.electronics tbody :is(th, td) { border-top: 1px solid var(--line); }
+.electronics tbody th { font-weight: 500; }
+.electronics .schematic { margin: 1em 0; }
+.electronics .schematic svg { display: block; width: 100%; color: var(--ink); }
+.electronics .schematic figcaption { margin-top: 8px; }
+@media (max-width: 480px) {
+  .electronics :is(th, td) { font-size: 14px; padding: 8px 3px; }
+  .reader-content .electronics :is(.definition, .lesson-example) { padding-inline: 12px; }
+  .electronics .solution-body { padding-inline: 10px; }
+  .reader-content .electronics pre { padding-inline: 8px; }
+}

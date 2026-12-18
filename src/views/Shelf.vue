@@ -1,14 +1,34 @@
 <script setup>
-import BookCover from '../components/BookCover.vue'
-import { bookPath, lessons } from '../course'
+import { books, groupLessons, palette, totalLength } from '../course'
+
+// A card names a book's first few groups; the book's own page lists every lesson.
+const shown = 5
+const shelf = books.map(book => ({ ...book, groups: groupLessons(book), length: totalLength(book) }))
+const lessonCount = books.reduce((total, book) => total + book.lessons.length, 0)
 </script>
+
 <template>
-  <div class="page-title"><h1>我的书架</h1><span>共 1 本</span></div>
+  <div class="home-title">
+    <h1>选一本，接着学。</h1>
+    <p>{{ books.length }} 本 · {{ lessonCount }} 课</p>
+  </div>
   <div class="shelf">
-    <RouterLink :to="bookPath" class="book" aria-label="打开《高等数学》目录">
-      <BookCover />
-      <div class="book-name">高等数学 <span aria-hidden="true">↗</span></div>
-      <div class="muted">宋浩 · {{ lessons.length }} 课</div>
-    </RouterLink>
+    <section v-for="book in shelf" :key="book.path" class="subject" :style="palette(book)">
+      <RouterLink :to="book.path" class="subject-head">
+        <i aria-hidden="true" lang="en">{{ book.mark }}</i>
+        <small>{{ book.format }}</small>
+        <h2>{{ book.title }}</h2>
+        <p>{{ book.author }} · {{ book.lessons.length }} 课<template v-if="book.length"> · {{ book.length }}</template></p>
+      </RouterLink>
+      <RouterLink v-for="(group, order) in book.groups.slice(0, shown)" :key="group.name"
+        :to="book.path + '#group-' + (order + 1)" class="group-row">
+        <span class="ordinal">{{ String(order + 1).padStart(2, '0') }}</span>
+        <strong>{{ group.name }}</strong>
+        <span class="timecode">{{ group.lessons.length }} 课</span>
+      </RouterLink>
+      <RouterLink v-if="book.groups.length > shown" :to="book.path" class="group-row more">
+        <span></span><span>还有 {{ book.groups.length - shown }} 组</span>
+      </RouterLink>
+    </section>
   </div>
 </template>

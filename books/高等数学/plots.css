@@ -1,0 +1,24 @@
+.lesson-body #sets .board,.lesson-body #interval .board,.lesson-body #near .board,.lesson-body #bounds img{max-width:650px}
+.lesson-body .example-plot img{display:block;width:100%;height:auto}
+
+/* Keep a single curve close to its explanation; composite diagrams need more room. */
+.lesson-body figure:has(> img):not(:has(fieldset, .controls)) {
+  width: 100%;
+  max-width: 292px;
+}
+.lesson-body figure:has(> img) > img { max-width: 100%; }
+.lesson-body figure:has(img[data-plot="trig"]) { max-width: min(100%, 400px) !important; }
+.lesson-body figure:has(img[data-plot="bounds"]) { max-width: 390px; }
+.lesson-body figure:has(img[data-plot="band2"]) { max-width: 480px; }
+@media (max-width: 680px) {
+  .lesson-body figure:has(> img):not(:has(fieldset, .controls, [data-plot="trig"], [data-plot="bounds"])) { max-width: 272px; }
+}
+
+.theorem {
+  margin: 12px 0 6px;
+  padding: 9px 14px;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--panel);
+}
+.theorem > h3 { margin: 0 0 3px; font-size: 1.05rem; color: var(--accent); }
+.theorem > p { margin: 0; }
