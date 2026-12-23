@@ -1,5 +1,6 @@
 export default {
   title: '水声学原理', path: '/books/underwater-acoustics',
+  coverIntro: '追踪声呐脉冲在海中的传播，了解噪声如何影响水下探测。',
   author: '原著 刘伯胜、黄益旺、陈文剑、雷家煜', edition: '第三版 · 全 9 章', format: '水声学入门 · 动画图解',
   order: 5, mark: 'dB', colors: { accent: '#285b9c', tint: '#e6f1ff', deep: '#112f55' },
   intro: '水声学研究声音怎样在水中发出、传播和接收。跟着一次发声，看看海水、目标和背景噪声怎样改变屏幕上的读数。原书绪论见书页 1–2，PDF 14–15。',

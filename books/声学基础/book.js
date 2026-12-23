@@ -1,5 +1,6 @@
 export default {
   title: '声学基础', path: '/books/acoustics',
+  coverIntro: '读懂一段录音的波形和频谱，理解声音怎样产生和传播。',
   author: '原著 杜功焕、朱哲民、龚秀芬', edition: '第三版 · 全 11 章', format: '水声软件入门 · 动画图解',
   order: 4, mark: 'Hz', colors: { accent: '#006c77', tint: '#ddf3f1', deep: '#07344a' },
   intro: '从一段录音开始，逐章认识振动、声波和接收设备。遇到陌生的词，输入名称、缩写或单位，就能找到对应的解释和演示。',

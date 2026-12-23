@@ -12,7 +12,8 @@ let observer
 function trackSection() {
   if (!sections.length) return
   const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
-  const section = atEnd ? sections.at(-1) : sections.findLast(el => el.getBoundingClientRect().top <= 92)
+  const threshold = Math.max(92, toggle.value.getBoundingClientRect().bottom + 12)
+  const section = atEnd ? sections.at(-1) : sections.findLast(el => el.getBoundingClientRect().top <= threshold)
   current.value = (section || sections[0]).id
 }
 function closeOutline() {
@@ -70,6 +71,7 @@ onUnmounted(() => {
 const props = defineProps({ book: { type: Object, required: true }, index: { type: Number, required: true } })
 const lesson = props.book.lessons[props.index]
 const chapter = groupLessons(props.book).find(group => group.lessons.some(item => item.index === props.index))
+const previous = props.book.lessons[props.index - 1]
 const next = props.book.lessons[props.index + 1]
 </script>
 <template>
@@ -107,8 +109,9 @@ const next = props.book.lessons[props.index + 1]
         <p>{{ book.author }} · {{ book.edition }} <a v-if="lesson.source" class="tc" :href="lesson.source">原课 {{ lesson.duration }}</a></p>
       </header>
       <component :is="page.default" v-if="page" v-bind="page.props" />
-      <footer v-if="next" class="paging">
-        <RouterLink :to="book.path + '/' + next.slug"><small>下一课</small>{{ next.title }}</RouterLink>
+      <footer v-if="previous || next" class="paging">
+        <RouterLink v-if="previous" :to="book.path + '/' + previous.slug"><small>‹ 上一课</small>{{ previous.title }}</RouterLink>
+        <RouterLink v-if="next" class="next" :to="book.path + '/' + next.slug"><small>下一课 ›</small>{{ next.title }}</RouterLink>
       </footer>
     </div>
   </div>

@@ -19,7 +19,7 @@ const router = createRouter({
       { path: book.path, component: Book, props: { book }, meta: { book, title: book.title } },
       ...groupLessons(book).filter(group => group.review).map(group => ({
         path: group.reviewPath, component: () => import('./views/ChapterReview.vue'),
-        props: { book, group }, meta: { book, title: group.name + ' · 本章汇总' },
+        props: { book, group }, meta: { book, review: true, title: group.name + ' · 本章汇总' },
       })),
       ...book.lessons.map((lesson, index) => ({
         path: book.path + '/' + lesson.slug, component: Reader, props: { book, index },
@@ -32,7 +32,11 @@ const router = createRouter({
     if (saved) return saved
     if (to.hash) {
       const el = document.getElementById(to.hash.slice(1))
-      if (el) return { el, top: parseFloat(getComputedStyle(el).scrollMarginTop) || 0 }
+      if (el) {
+        // Match the spacing used by native anchors and scrollIntoView after a lesson loads.
+        const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+        return { el, top: padding + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0) }
+      }
     }
     return { top: 0 }
   },

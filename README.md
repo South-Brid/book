@@ -17,10 +17,13 @@ npm run dev
 
 每本书在 `books/` 下有独立文件夹，文件夹里的 `book.js` 登记这本书。书架会自动找到 `books/*/book.js`，加书、加课都不用改 `src/`。
 
-加一课时，在该书的 `book.js` 的 `lessons` 里加一项，写 `slug`、`group`、`number`、`title`、`description` 和 `load`。有原课视频时再填 `source` 和 `duration`。所有课都填有时长时，书架和目录才显示全书总时长。`load` 是按需加载讲义的函数，例如 `() => import('./lessons/Derivatives.vue')`，打开这一课时才下载它。相邻且 `group` 同名的课在首页、目录页和顶栏菜单里合为一组，新的一章只要换一个 `group` 名。
+书架上的封面等大，显示书名和一句课程简介。点击封面进入按章排列的课程目录。阅读讲义或章节汇总时，顶栏的「全书目录」可以直接切换到其他章节的课或汇总。讲义内的「本课鸟瞰图」用于跳到当前课的知识点。
+
+加一课时，在该书的 `book.js` 的 `lessons` 里加一项，写 `slug`、`group`、`number`、`title`、`description` 和 `load`。有原课视频时再填 `source` 和 `duration`。所有课都填有时长时，课程目录才显示全书总时长。`load` 是按需加载讲义的函数，例如 `() => import('./lessons/Derivatives.vue')`。相邻且 `group` 同名的课在目录页和顶栏菜单里合为一组，新的一章只要换一个 `group` 名。
 
 加一本书：新建 `books/书名/book.js`，默认导出 `title`、`path`、`author`、`edition`、`format`、`lessons`，以及下面几项。
 
+- `coverIntro` 用一句话介绍这门课能学到什么。声学课程的 `intro` 另用于术语检索区。
 - `order`：在书架上的先后。
 - `colors`：`accent`、`tint`、`deep` 三个颜色，分别用于强调色、浅底和深色标题块。
 - `mark`：封面上的装饰字样，如 `lim`。

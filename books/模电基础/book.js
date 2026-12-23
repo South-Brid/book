@@ -1,5 +1,6 @@
 export default {
   title: '模电基础', path: '/books/analog-electronics',
+  coverIntro: '观察半导体中的电子和空穴，理解二极管为何单向导电。',
   author: '自编讲义', edition: '入门版', format: '交互图解',
   order: 3, mark: 'Si', colors: { accent: '#a44920', tint: '#fff2e8', deep: '#50250f' },
   lessons: [
@@ -26,6 +27,12 @@ export default {
       title: '二极管微变等效电路',
       description: '从静态工作点的切线求微变电阻，画小信号等效电路并计算交流响应',
       load: () => import('./lessons/DiodeSmallSignal.vue'),
+    },
+    {
+      slug: 'zener-diode', group: '第一章 半导体基础', number: '第五节',
+      title: '稳压二极管',
+      description: '利用反向击穿稳压，观察负载分流，计算限流电阻和最大管耗',
+      load: () => import('./lessons/ZenerDiode.vue'),
     },
   ],
 }

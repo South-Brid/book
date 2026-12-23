@@ -10,6 +10,7 @@ const lesson = (slug, group, number, title, duration, description, episode, word
 
 export default {
   title: '英语词汇', path: '/books/english-vocabulary',
+  coverIntro: '按词族学习考研英语词汇，跟读例句并辨析近义词。',
   author: '刘晓艳', edition: '28考研英语基础三件套', format: '词汇读本',
   order: 2, mark: 'act', outline: 'chips', colors: { accent: '#0b7a62', tint: '#e6f4f0', deep: '#0c3b33' },
   lessons: [
