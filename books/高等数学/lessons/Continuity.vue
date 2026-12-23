@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=9&t=' + seconds
 </script>
 
@@ -7,6 +8,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=9&t=' 
   <section id="increments" data-group="连续的定义">
     <h2>定义 2 · 自变量的增量与函数的增量</h2>
     <p>沿着曲线靠近一点时，曲线可以弯曲，也可以出现折角。判断这一点连续，关心的是附近的函数值能否靠近这一点的实际函数值。 <a class="tc" :href="replay(54)">00:54</a></p>
+    <PurposeCard ask="怎样用式子表示“变化了多少”？">用终点减去起点。连续和导数都在研究输入变一点时输出变多少，先要有统一的记号。</PurposeCard>
     <div class="theorem"><h3>增量取终值减初值</h3>
       <p>变量从 <MathFormula tex="t_1" /> 变到 <MathFormula tex="t_2" />，增量为 <MathFormula tex="\Delta t=t_2-t_1" />。增量带方向，可以为正、负或零。 <a class="tc" :href="replay(90)">01:30</a></p>
       <p>对 <MathFormula tex="y=f(x)" />，从 <MathFormula tex="x_0" /> 走到 <MathFormula tex="x_0+\Delta x" />，函数值的增量是 <MathFormula tex="\Delta y=f(x_0+\Delta x)-f(x_0)" />。 <a class="tc" :href="replay(240)">04:00</a></p>
@@ -16,6 +18,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=9&t=' 
 
   <section id="continuous-increments" data-group="连续的定义">
     <h2>定义 1′ · 用增量判断一点连续</h2>
+    <PurposeCard ask="怎样用式子说明曲线没有断开？">输入只变一点点时，输出也只变一点点。这个说法把图像上的“不断开”变成可以计算的极限。</PurposeCard>
     <div class="theorem"><h3>连续的增量定义</h3>
       <p>设 <MathFormula tex="f" /> 在 <MathFormula tex="x_0" /> 的某个邻域内有定义。若 <MathFormula tex="\lim_{\Delta x\to0}\Delta y=0" />，就称 <MathFormula tex="f" /> 在 <MathFormula tex="x_0" /> 连续。这里固定 <MathFormula tex="x_0" />，让 <MathFormula tex="\Delta x" /> 从正、负两侧趋于零。 <a class="tc" :href="replay(415)">06:55</a></p>
     </div>
@@ -36,6 +39,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=9&t=' 
 
   <section id="point-value" data-group="连续的定义">
     <h2>定义 1 · 极限等于函数值</h2>
+    <PurposeCard ask="怎样检查函数在某一点是否连续？">看三件事，点值有没有，极限有没有，两者是否相等。做题时通常用这个形式。</PurposeCard>
     <div class="theorem"><h3>连续的极限定义</h3>
       <p>设 <MathFormula tex="f" /> 在 <MathFormula tex="x_0" /> 的某个邻域内有定义。函数在 <MathFormula tex="x_0" /> 连续的充要条件是 <MathFormula tex="\lim_{x\to x_0}f(x)=f(x_0)" />。 <a class="tc" :href="replay(765)">12:45</a></p>
     </div>
@@ -49,6 +53,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=9&t=' 
 
   <section id="one-sided" data-group="连续的定义">
     <h2>定义 3、3′ · 左连续与右连续</h2>
+    <PurposeCard ask="函数在端点只有一侧，怎样谈连续？">只检查有定义的那一侧。分段函数的分界点，也要先从左右两边分别检查。</PurposeCard>
     <div class="theorem"><h3>只从一侧靠近</h3>
       <p>点值 <MathFormula tex="f(x_0)" /> 有定义，且函数在相应一侧的邻域有定义。若 <MathFormula tex="\lim_{x\to x_0^-}f(x)=f(x_0)" />，称为左连续。若 <MathFormula tex="\lim_{x\to x_0^+}f(x)=f(x_0)" />，称为右连续。 <a class="tc" :href="replay(1065)">17:45</a> · <a class="tc" :href="replay(1140)">19:00</a></p>
     </div>
@@ -57,6 +62,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=9&t=' 
       <figure class="example-plot"><img src="../assets/plots/continuity-one-sided.svg" alt="零的左侧曲线接到高度一的实心点，右侧曲线从高度二的空心点出发"><figcaption>从两侧分别沿曲线靠近纵轴，再读取纵轴上实心点的高度。</figcaption></figure>
       <template #solution><p>左极限为一，右极限为二，<MathFormula tex="f(0)=1" />。左极限与点值相同，故左连续。右极限与点值不同，故右侧不连续。若从右边令 <MathFormula tex="\Delta x\to0^+" />，此例的 <MathFormula tex="\Delta y\to2-1=1" />，输入的变化趋于零，输出仍有跳跃。 <a class="tc" :href="replay(1215)">20:15</a></p></template>
     </LessonExample>
+    <PurposeCard ask="分段函数的接点，怎样确认接得上？">左右两侧各查一次，都等于该点的函数值才算接上。含参数的分段函数，也可以由此列方程求参数。</PurposeCard>
     <div class="theorem"><h3>一点连续的充要条件</h3>
       <p>在区间内点 <MathFormula tex="x_0" />，函数连续，当且仅当它在这里既左连续又右连续。理由是双侧极限存在且等于点值，恰好等价于两侧极限都等于这个点值。 <a class="tc" :href="replay(1244)">20:44</a></p>
     </div>
@@ -85,6 +91,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=9&t=' 
 
   <section id="interval" data-group="连续的定义">
     <h2>定义 4 · 区间上的连续性</h2>
+    <PurposeCard ask="从一个点连续，怎样推广到整段曲线连续？">内部的点查双侧，端点只查区间内的一侧。后面的最值定理和零点定理都要求先确认这件事。</PurposeCard>
     <div class="theorem"><h3>内点查双侧，端点从区间内查</h3>
       <p>若函数在区间 <MathFormula tex="I" /> 的每一点都连续，就称它在 <MathFormula tex="I" /> 上连续。在 <MathFormula tex="(a,b)" /> 上只需检查各内点。在 <MathFormula tex="[a,b]" /> 上还须验证 <MathFormula tex="\lim_{x\to a^+}f(x)=f(a)" /> 和 <MathFormula tex="\lim_{x\to b^-}f(x)=f(b)" />。半开区间只检查被包含的那个端点。 <a class="tc" :href="replay(1636)">27:16</a> · <a class="tc" :href="replay(1776)">29:36</a></p>
     </div>
@@ -99,6 +106,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=9&t=' 
       <figure class="example-plot"><img src="../assets/plots/point-undefined.svg" alt="去掉一个点的直线，两侧沿直线趋向同一个空心点"><figcaption>两侧趋于同一高度，空心点所在的横坐标没有点值。</figcaption></figure>
       <figure class="example-plot"><img src="../assets/plots/point-redefined.svg" alt="抛物线的两侧趋向高度一的空心点，同一横坐标处实际取高度二的实心点"><figcaption>两侧曲线确定极限，实心点确定取值。把单点移高能改变点值，两侧极限保持原值。 <a class="tc" :href="replay(2003)">33:23</a></figcaption></figure>
     </div>
+    <PurposeCard ask="函数断开的方式很多，怎样分类？">只看左右两侧有没有有限的极限，就能分成两大类。先分大类，再看具体属于哪一种。</PurposeCard>
     <div class="theorem"><h3>先看两侧有限极限是否都存在</h3>
       <p>在已确认的间断点处，若左、右极限都存在且有限，称为<b>第一类间断点</b>。若至少有一侧没有有限极限，称为<b>第二类间断点</b>。这里说的“存在”指趋于一个确定的实数。 <a class="tc" :href="replay(2032)">33:52</a> · <a class="tc" :href="replay(2080)">34:40</a></p>
     </div>
@@ -106,6 +114,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=9&t=' 
 
   <section id="removable" data-group="间断点">
     <h2>第一类 · 可去间断点</h2>
+    <PurposeCard ask="哪种断点只改一个点就能修好？">曲线两边对得上，只是中间缺了一点或那一点放错了位置。把点值补成极限值，函数就连续了。</PurposeCard>
     <div class="theorem"><h3>两侧有限极限相同，点值缺失或不相等</h3>
       <p>若 <MathFormula tex="\lim_{x\to x_0}f(x)=A" /> 有限，而 <MathFormula tex="f(x_0)" /> 无定义或 <MathFormula tex="f(x_0)\ne A" />，则 <MathFormula tex="x_0" /> 是可去间断点。只须规定 <MathFormula tex="f(x_0)=A" />，函数就能在这一点连续。 <a class="tc" :href="replay(2190)">36:30</a></p>
     </div>
@@ -125,6 +134,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=9&t=' 
 
   <section id="jump" data-group="间断点">
     <h2>第一类 · 跳跃间断点</h2>
+    <PurposeCard ask="曲线在一点突然跳到另一个高度，怎样判断？">两侧各自趋于一个确定的数，但两个数不同。这种断点改一个点值修不好。</PurposeCard>
     <div class="theorem"><h3>左右有限极限不相等</h3><p>若 <MathFormula tex="\lim_{x\to x_0^-}f(x)=L" />、<MathFormula tex="\lim_{x\to x_0^+}f(x)=R" /> 都有限，且 <MathFormula tex="L\ne R" />，则 <MathFormula tex="x_0" /> 是跳跃间断点。无论给这一点取什么值，都无法同时等于两个不同的高度。 <a class="tc" :href="replay(2533)">42:13</a> · <a class="tc" :href="replay(3390)">56:30</a></p></div>
     <LessonExample label="板书例 · 三段函数有两个接点">
       <p>画出下列函数的图像，分别判断 <MathFormula tex="x=-1" /> 与 <MathFormula tex="x=1" /> 处的连续性，并给间断点分类。 <a class="tc" :href="replay(2533)">42:13</a></p>
@@ -137,6 +147,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=9&t=' 
 
   <section id="second-kind" data-group="间断点">
     <h2>第二类 · 无穷间断点与振荡间断点</h2>
+    <PurposeCard ask="函数值冲向无穷或不停振荡，怎样归类？">这时至少一侧没有有限极限，同样不能靠补一个点值修好。先看清属于哪种情形，再写结论。</PurposeCard>
     <div class="theorem"><h3>先分辨发散的方式</h3>
       <p>若至少一侧函数值趋于 <MathFormula tex="+\infty" /> 或 <MathFormula tex="-\infty" />，该点为无穷间断点。若函数值在靠近该点时持续振荡，至少一侧不能趋于确定的高度，可以出现振荡间断点。这两种是第二类中常见的情形。 <a class="tc" :href="replay(2610)">43:30</a> · <a class="tc" :href="replay(3090)">51:30</a></p>
     </div>

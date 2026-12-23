@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 import TrigDerivativeCycle from './TrigDerivativeCycle.vue'
 import LeibnizTriangle from './LeibnizTriangle.vue'
 
@@ -10,6 +11,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=13&t='
   <section id="second" data-group="高阶导数的概念">
     <h2>定义 · 二阶导数</h2>
     <p>一阶导数给出函数值的变化率。这个变化率本身也可能在变。比如用时间表示一辆车的位置，对时间求一次导数得到速度，继续对时间求导就得到加速度。</p>
+    <PurposeCard ask="怎样描述“变化率本身的变化”？">位置的变化率是速度，速度的变化率是加速度。再求一次导就得到二阶导数，它也反映曲线怎样弯曲。</PurposeCard>
     <div class="definition">
       <p>设 <MathFormula tex="y=f(x)" />。若一阶导函数 <MathFormula tex="y'=f'(x)" /> 仍然可导，它的导数就叫作 <MathFormula tex="y" /> 的<strong>二阶导数</strong>。 <a class="tc" :href="replay(3)">00:03</a></p>
       <MathFormula display tex="y''=(y')',\qquad f''(x)=[f'(x)]'." />
@@ -24,6 +26,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=13&t='
     <h2>定义 · 从三阶到任意阶</h2>
     <p>二阶导函数再求一次导数得到三阶导数，三阶导函数再求一次导数得到四阶导数。从四阶起，常在右上角用带圆括号的数字标出阶数。 <a class="tc" :href="replay(99)">01:39</a> <a class="tc" :href="replay(135)">02:15</a></p>
     <MathFormula display tex="\begin{aligned}y'''&=f'''(x)=\frac{d^3y}{dx^3},\\[5pt]y^{(4)}&=f^{(4)}(x)=\frac{d^4y}{dx^4}.\end{aligned}" />
+    <PurposeCard ask="求很多次导数，怎样记录？">给每一阶统一的记号和递推的定义。泰勒公式的各项系数就由各阶导数构成。</PurposeCard>
     <div class="definition">
       <p>设 <MathFormula tex="n\ge2" /> 为整数。若 <MathFormula tex="f^{(n-1)}" /> 在所考察的点可导，则称它在该点的导数为 <MathFormula tex="f" /> 的 <strong><MathFormula tex="n" /> 阶导数</strong>。二阶及二阶以上的导数统称为<strong>高阶导数</strong>。 <a class="tc" :href="replay(159)">02:39</a></p>
       <MathFormula display tex="\begin{aligned}y^{(n)}&=f^{(n)}(x)=\frac{d^ny}{dx^n}\\[4pt]&=\left[f^{(n-1)}(x)\right]'.\end{aligned}" />
@@ -114,6 +117,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=13&t='
 
   <section id="linearity" data-group="高阶导数的运算法则">
     <h2>法则 1、2 · 和差与常数倍</h2>
+    <PurposeCard ask="和差式的高阶导数，能不能分开算？">能，常数因子也可以提出来。先把式子拆成简单的几项，再套用已知的高阶导数。</PurposeCard>
     <div class="theorem">
       <h3>和差可以逐项求导，常数因子可以提出</h3>
       <p>设 <MathFormula tex="n" /> 为正整数，<MathFormula tex="u=u(x)" />、<MathFormula tex="v=v(x)" /> 在所考察的点都具有 <MathFormula tex="n" /> 阶导数，<MathFormula tex="C" /> 为常数。则和、差与常数倍也都具有 <MathFormula tex="n" /> 阶导数。 <a class="tc" :href="replay(783)">13:03</a></p>
@@ -126,6 +130,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=13&t='
 
   <section id="leibniz" data-group="高阶导数的运算法则">
     <h2>法则 3 · 莱布尼茨公式</h2>
+    <PurposeCard ask="两个函数的乘积要求五十次导，怎样避免逐次计算？">公式一次给出全部的项，系数与二项式展开相同。若其中一个因子是低次多项式，多数项都为零，计算量很小。</PurposeCard>
     <div class="theorem">
       <h3>莱布尼茨公式 · 两个函数乘积的高阶导数</h3>
       <p>设 <MathFormula tex="n" /> 为正整数。若 <MathFormula tex="u,v" /> 在所考察的点都具有 <MathFormula tex="n" /> 阶导数，则乘积 <MathFormula tex="uv" /> 在该点也具有 <MathFormula tex="n" /> 阶导数，且 <a class="tc" :href="replay(855)">14:15</a></p>

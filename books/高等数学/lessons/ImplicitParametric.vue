@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 import EllipseTangent from './EllipseTangent.vue'
 import RollingCycloid from './RollingCycloid.vue'
 
@@ -21,6 +22,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=14&t='
 
   <section id="direct" data-group="隐函数的导数">
     <h2>方法 1 · 直接求导法</h2>
+    <PurposeCard ask="方程里解不出因变量，还能求导吗？">能。不必解出它，直接对等式两边求导，再把导数当作未知数解出来。圆和椭圆的切线都可以这样求。</PurposeCard>
     <div class="theorem">
       <h3>两边都对同一个自变量求导</h3>
       <p>设 <MathFormula tex="F(x,y)=0" /> 确定了可导函数 <MathFormula tex="y=y(x)" />。在方程两边对 <MathFormula tex="x" /> 求导，收集所有含 <MathFormula tex="y'" /> 的项。整理为 <MathFormula tex="A(x,y)y'=B(x,y)" /> 后，若 <MathFormula tex="A(x,y)\ne0" />，则 <a class="tc" :href="replay(117)">01:57</a></p>
@@ -103,6 +105,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=14&t='
 
   <section id="log-method" data-group="对数求导法">
     <h2>方法 2 · 对数求导法与例 5</h2>
+    <PurposeCard ask="连乘、连除、开方或指数里有变量，怎样求导更省事？">先取对数，把乘除变成加减、把指数变成乘法，再求导。</PurposeCard>
     <div class="theorem">
       <h3>对数求导法</h3>
       <p>若可导函数 <MathFormula tex="y=f(x)" /> 在所考察的区间上为正，两边取自然对数。记化简后的右端为 <MathFormula tex="g(x)=\ln f(x)" />，再把 <MathFormula tex="y" /> 当作隐函数求导。 <a class="tc" :href="replay(939)">15:39</a> <a class="tc" :href="replay(951)">15:51</a></p>
@@ -129,6 +132,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=14&t='
 
   <section id="power" data-group="对数求导法">
     <h2>推论 · 幂指函数的导数</h2>
+    <PurposeCard ask="底数和指数里都有变量，该用哪个求导公式？">幂函数公式和指数函数公式都不能单独使用。取对数后求导，两部分的变化各贡献一项。</PurposeCard>
     <div class="theorem">
       <h3>底数和指数分别贡献一项</h3>
       <p>设 <MathFormula tex="u=u(x)" />、<MathFormula tex="v=v(x)" /> 都可导，且 <MathFormula tex="u>0" />。对于幂指函数 <MathFormula tex="y=u^v" />，可以取对数，也可以先写成 <MathFormula tex="y=e^{v\ln u}" />。 <a class="tc" :href="replay(1185)">19:45</a> <a class="tc" :href="replay(1203)">20:03</a></p>
@@ -202,6 +206,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=14&t='
         <MathFormula display tex="y'(-2)=0,\qquad y'(1)=27." />
       </template>
     </LessonExample>
+    <PurposeCard ask="取对数要求为正，遇到负数怎么办？">加上绝对值再取对数，求导后的形式不变，所以不必分正负重算一遍。</PurposeCard>
     <div class="theorem">
       <h3>推论 · 用绝对值统一正负两种情况</h3>
       <p>若 <MathFormula tex="u" /> 可导且 <MathFormula tex="u\ne0" />，则 <MathFormula tex="\ln|u|" /> 有意义。当 <MathFormula tex="u>0" /> 时对 <MathFormula tex="\ln u" /> 求导，当 <MathFormula tex="u<0" /> 时对 <MathFormula tex="\ln(-u)" /> 求导，两种情形都得到</p>
@@ -235,6 +240,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=14&t='
       <MathFormula display tex="\begin{cases}x=\varphi(t),\\y=\psi(t).\end{cases}" />
     </div>
     <p>把 <MathFormula tex="t" /> 想成时间，<MathFormula tex="\varphi'(t)" /> 和 <MathFormula tex="\psi'(t)" /> 就是横、纵两个方向上的速度。切线斜率要回答的是横坐标每变化一个单位，纵坐标按多大的比率变化。</p>
+    <PurposeCard ask="横纵坐标都由参数给出，怎样求斜率？">不用消去参数。分别对参数求导再相除，就得到切线斜率。</PurposeCard>
     <div class="theorem">
       <h3>参数方程求导公式 · 一阶</h3>
       <p>设 <MathFormula tex="\varphi,\psi" /> 都可导，<MathFormula tex="x=\varphi(t)" /> 在所取区间有单调连续的反函数 <MathFormula tex="t=\varphi^{-1}(x)" />，且在所求点 <MathFormula tex="\varphi'(t)\ne0" />。则反函数在对应点可导，并有 <a class="tc" :href="replay(2031)">33:51</a></p>
@@ -276,6 +282,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=14&t='
 
   <section id="second-param" data-group="二阶导数与原题回看">
     <h2>参数方程的二阶导数</h2>
+    <PurposeCard ask="参数方程的二阶导数，能不能直接用两个二阶导数相除？">不能。一阶导数仍是参数的函数，要对参数再求一次导，再除以横坐标的导数。公式把这一步写清楚了。</PurposeCard>
     <div class="theorem">
       <h3>参数方程求导公式 · 二阶</h3>
       <p>在一阶公式的条件下，若 <MathFormula tex="\varphi,\psi" /> 都二阶可导，<MathFormula tex="\varphi'(t)\ne0" />，则将整个一阶导数对 <MathFormula tex="t" /> 求导，再除以 <MathFormula tex="\frac{dx}{dt}" />。 <a class="tc" :href="replay(2289)">38:09</a> <a class="tc" :href="replay(2295)">38:15</a></p>

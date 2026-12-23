@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 import { ref } from 'vue'
 const band = ref(4)
 </script>
@@ -27,6 +28,7 @@ const band = ref(4)
         <p>常数列 1 的各项都在高度 1；数列 <MathFormula tex="\frac{1}{n}" /> 一直下降并靠近 0；数列 <MathFormula tex="n" /> 一直增大，没有有限极限。数列也可以在目标高度的两侧交替取值，只要到这个高度的距离趋于 0。<a class="tc" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=674">板书 11:14</a></p>
       </template>
     </LessonExample>
+    <PurposeCard ask="怎样证明数列真的越来越靠近某个数？">“越来越近”只是感觉，无法证明。这个定义把它变成可以检查的要求。你任意指定允许的误差，我都能找到一项，从它以后误差全部达标。</PurposeCard>
     <p class="definition"><b>定义</b>　对任意 <MathFormula tex="\varepsilon &gt; 0" />，都存在正整数 <MathFormula tex="N" />，使得对<b>所有</b> <MathFormula tex="n &gt; N" />，都有 <MathFormula tex="|a_{n} - A| &lt; \varepsilon" />。记作 <span class="formula"><MathFormula tex="\lim\limits_{n\to \infty} a_{n} = A" /></span>。</p>
     <a class="tc" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=765">板书 12:45</a>
     <p><b>符号怎么读？</b> <MathFormula tex="\varepsilon" /> 指定纵轴上的距离，<MathFormula tex="N" /> 是横轴上的项号门槛。<MathFormula tex="|a_{n}-A| &lt; \varepsilon" /> 等价于 <MathFormula tex="A-\varepsilon &lt; a_{n} &lt; A+\varepsilon" />。先给任意 <MathFormula tex="\varepsilon" />，再找一个能管住整个尾部的 <MathFormula tex="N" />；若存在某个 <MathFormula tex="\varepsilon &gt; 0" />，无论 <MathFormula tex="N" /> 多大后面总有点落在带外，数列就不趋于这个 <MathFormula tex="A" />。</p>
@@ -101,6 +103,7 @@ const band = ref(4)
 
 <section id="properties" data-group="性质定理">
     <h2>收敛数列的性质：定理 1–4</h2>
+    <PurposeCard ask="一个数列会不会同时趋于两个不同的数？">不会。所以无论用什么方法求出极限，得到的都是同一个答案。</PurposeCard>
     <div class="theorem">
     <h3>唯一性</h3>
     <p>若数列收敛，它的极限唯一。若 <MathFormula tex="a_{n} \to A" /> 且 <MathFormula tex="a_{n} \to B" />，则 <MathFormula tex="A = B" />。</p>
@@ -112,6 +115,7 @@ const band = ref(4)
         <p>假设极限既是 <MathFormula tex="A" /> 又是 <MathFormula tex="B" />，且 <MathFormula tex="A &lt; B" />。取 <MathFormula tex="\varepsilon = \frac{B-A}{2}" />。<MathFormula tex="A" /> 的开邻域和 <MathFormula tex="B" /> 的开邻域在中点处都不含端点。越过两个门槛中较大的那个，同一项必须既小于又大于中点，矛盾。<a class="tc" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3046">证明 50:46</a></p>
       </template>
     </LessonExample>
+    <PurposeCard ask="收敛的数列会不会有些项大得没有边界？">不会。它常用来反过来排除，一个数列若无界，就不可能收敛。</PurposeCard>
     <div class="theorem">
     <h3>有界性</h3>
     <p>若 <MathFormula tex="a_{n}" /> 收敛到有限的 <MathFormula tex="A" />，则存在 <MathFormula tex="M &gt; 0" />，使每一项都满足 <MathFormula tex="|a_{n}| \le M" />。</p>
@@ -123,6 +127,7 @@ const band = ref(4)
         <p>取 <MathFormula tex="\varepsilon = 1" />，尾部满足 <MathFormula tex="|a_{n}| &lt; |A|+1" />。再把前 <MathFormula tex="N" /> 项的绝对值和 <MathFormula tex="|A|+1" /> 一起取最大值，就管住了整个数列。因此，发现数列无界就能判定它发散。反过来，<MathFormula tex="(-1)^{n}" /> 有界却发散。<a class="tc" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3314">证明 55:14</a></p>
       </template>
     </LessonExample>
+    <PurposeCard ask="只知道极限的正负，能判断数列各项的正负吗？">能判断足够靠后的各项。这样就可以从极限这一个数，推出后面无穷多项的符号。</PurposeCard>
     <div class="theorem">
     <h3>保号性</h3>
     <p>若 <MathFormula tex="a_{n} \to A" /> 且 <MathFormula tex="A &gt; 0" />，则从某一项起 <MathFormula tex="a_{n} &gt; 0" />；若 <MathFormula tex="A &lt; 0" />，则从某一项起 <MathFormula tex="a_{n} &lt; 0" />。</p>
@@ -134,6 +139,7 @@ const band = ref(4)
         <p>若 <MathFormula tex="A &gt; 0" />，取 <MathFormula tex="\varepsilon = \frac{A}{2}" />，后面各项就都大于 <MathFormula tex="\frac{A}{2} &gt; 0" />。<MathFormula tex="A &lt; 0" /> 的情形类似。反过来，各项都为正，极限可能为 0，例如 <MathFormula tex="\frac{1}{n}" />。<a class="tc" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3644">板书 60:44</a></p>
       </template>
     </LessonExample>
+    <PurposeCard ask="两个数列有大小关系，极限也有吗？">有，但严格的大于在取极限后可能变成相等。比较极限大小、估计极限范围时会用到它。</PurposeCard>
     <div class="theorem">
     <h3>保不等式性</h3>
     <p>若 <MathFormula tex="a_{n} \to A" />、<MathFormula tex="b_{n} \to B" />，且从某一项起 <MathFormula tex="a_{n} \le b_{n}" />，则 <MathFormula tex="A \le B" />。</p>
@@ -149,6 +155,7 @@ const band = ref(4)
 
 <section id="subsequence" data-group="性质定理">
     <h2>子列与原数列：定理 5–6</h2>
+    <PurposeCard ask="从收敛数列里抽出一部分项，结果会变吗？">不会变。它最常见的用途是证明发散，只要两个子列趋于不同的数，原数列就没有极限。</PurposeCard>
     <div class="theorem">
     <h3>定理 · 收敛数列的子列</h3>
     <p>若 <MathFormula tex="a_{n} \to A" />，则按原顺序抽出的每一条无限子列也趋于 <MathFormula tex="A" />。</p>
@@ -167,6 +174,7 @@ const band = ref(4)
         <p>再看 <MathFormula tex="\sin (\frac{n\pi}{2} )" />：它循环取 1，0，<MathFormula tex="-1" />，0。分别取第 <MathFormula tex="4k+1" /> 项和第 <MathFormula tex="4k+2" /> 项（<MathFormula tex="k \ge 0" />），得到常数列 1 和 0，已经足够判定发散。<a class="tc" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=4055">板书 67:35</a></p>
       </template>
     </LessonExample>
+    <PurposeCard ask="奇数项和偶数项写法不同，怎样求极限？">把两组分开求。两组都趋于同一个数，整个数列就趋于这个数。</PurposeCard>
     <div class="theorem">
     <h3>定理 · 奇偶子列判别</h3>
     <p><MathFormula tex="a_{n} \to A" />，当且仅当奇数项子列和偶数项子列都趋于 <MathFormula tex="A" />。两个子列合起来覆盖全部项号。</p>

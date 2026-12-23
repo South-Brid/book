@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 import { computed, ref } from 'vue'
 
 const left = ref(false)
@@ -87,6 +88,7 @@ const nearTex = computed(() => {
 
 <section id="near" data-group="区间与邻域">
     <h2>邻域与去心邻域</h2>
+    <PurposeCard ask="怎样准确地说“在某一点附近”？">“附近”太含糊，邻域用一个半径把它说清楚。去心邻域再去掉中心点，后面讲极限时，只看靠近的过程，不看那一点本身。</PurposeCard>
     <p>给定中心 <MathFormula tex="a" /> 和半径 <MathFormula tex="\delta &gt; 0" />，<MathFormula tex="|x - a| &lt; \delta" /> 的所有点构成邻域 <MathFormula tex="(a - \delta , a + \delta )" />。再加上 <MathFormula tex="x \ne a" />，距离条件就成为 <MathFormula tex="0 &lt; |x - a| &lt; \delta" />，这叫去心邻域。</p>
     <LessonExample label="板书题">
       <p>把 <MathFormula tex="|x-2|&lt;\delta" /> 写成区间。若还要求 <MathFormula tex="x\ne2" />，这个集合怎样变化？</p>
@@ -105,6 +107,7 @@ const nearTex = computed(() => {
 
 <section id="bounds" data-group="有界集">
     <h2>上界、下界与有界集</h2>
+    <PurposeCard ask="怎样说明一组数不会无限变大或变小？">找两个固定的数把它们全部夹住即可。后面判断数列、函数能不能“跑到无穷远”，都靠这个概念。</PurposeCard>
     <p>若存在实数 <MathFormula tex="m" />、<MathFormula tex="M" />，使集合 <MathFormula tex="S" /> 中每个 <MathFormula tex="x" /> 都满足 <MathFormula tex="m \le x \le M" />，则 <MathFormula tex="S" /> 有界。<MathFormula tex="m" /> 是一个下界，<MathFormula tex="M" /> 是一个上界，二者都可以取在集合外。</p>
     <LessonExample label="板书题">
       <p>判断 <MathFormula tex="(0,1)" /> 和 <MathFormula tex="\mathbb Z" /> 是否有界，并说明理由。</p>

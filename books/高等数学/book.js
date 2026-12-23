@@ -79,10 +79,26 @@ const lessons = [
     description: '微分的定义与几何意义、可微与可导、微分的运算法则、一阶微分形式不变性与近似计算',
     load: () => import('./lessons/Differentials.vue'),
   },
+  {
+    slug: 'mean-value-theorems', group: '微分中值定理与导数的应用', number: '第十六课', title: '微分中值定理', duration: '56:36',
+    description: '罗尔、拉格朗日与柯西中值定理，构造辅助函数、证明不等式和恒等式',
+    load: () => import('./lessons/MeanValueTheorems.vue'),
+  },
+  {
+    slug: 'lhopital', group: '微分中值定理与导数的应用', number: '第十七课', title: '洛必达法则', duration: '1:12:37',
+    description: '两类商的极限、连续使用的条件、增长速度比较、乘积与差式的变形、幂指式取对数',
+    load: () => import('./lessons/LHopital.vue'),
+  },
+  {
+    slug: 'taylor', group: '微分中值定理与导数的应用', number: '第十八课', title: '泰勒公式', duration: '34:58',
+    description: '用高次多项式逼近函数、两种余项、七个常用展开式，求极限与证明不等式',
+    load: () => import('./lessons/Taylor.vue'),
+  },
 ]
 
 export default {
   title: '高等数学', path: bookPath, author: '宋浩',
+  coverIntro: '借助图像理解极限与连续性，用导数描述函数的变化率。',
   edition: '3.0 版', format: '图解讲义',
   order: 1, mark: 'lim', colors: { accent: '#2747d4', tint: '#edf1ff', deep: '#111a3d' },
   reviews: {
@@ -90,6 +106,7 @@ export default {
     极限: () => import('./reviews/limits.js'),
     连续: () => import('./reviews/continuity.js'),
     导数与微分: () => import('./reviews/derivatives.js'),
+    微分中值定理与导数的应用: () => import('./reviews/derivative-applications.js'),
   },
   lessons: lessons.map((lesson, index) => ({
     ...lesson, source: 'https://www.bilibili.com/video/BV193JS62EPF/?p=' + (index + 1),

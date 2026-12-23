@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=5&t=' + seconds
 </script>
 
@@ -6,6 +7,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=5&t=' 
 <article class="lesson-body">
   <section id="infinitesimal" data-group="无穷小">
     <h2>无穷小 · 先写明趋近过程</h2>
+    <PurposeCard ask="怎样称呼“越来越接近零”的量？">近似计算的误差、函数的微小变化都是这种量。先给它一个名称和判断标准，后面才能比较谁趋零更快。</PurposeCard>
     <p class="definition"><b>定义 1</b>　在指定的变化过程中，若一个量的极限等于 0，就称它为这个过程中的无穷小。数列也适用：若 <MathFormula tex="n \to \infty" /> 时 <MathFormula tex="a_{n} \to 0" />，则 <MathFormula tex="a_{n}" /> 是无穷小。<a class="tc" :href="replay(74)">定义 01:14</a></p>
     <LessonExample label="例 1">
       <p>当 <MathFormula tex="x \to 0" /> 时，判断 <MathFormula tex="\sin x" /> 是否为无穷小，并说明理由。</p>
@@ -39,6 +41,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=5&t=' 
 
   <section id="finite-sum" data-group="无穷小">
     <h2>定理 1 · 有限个无穷小的和</h2>
+    <PurposeCard ask="几个很小的误差加起来，还会很小吗？">只要误差的个数固定，总和仍趋于零。这样就能把误差拆成几部分，分别处理。</PurposeCard>
     <div class="theorem"><h3>无穷小的和</h3><p>在同一过程中，若 <MathFormula tex="\alpha \to 0" /> 且 <MathFormula tex="\beta \to 0" />，则 <MathFormula tex="\alpha + \beta \to 0" />。逐次相加可推广到任意<b>固定的有限项数</b>。<a class="tc" :href="replay(290)">定理 04:50</a></p></div>
     <LessonExample label="板书题">
       <p>求 <MathFormula tex="\lim_{x\to0}(x^2+x+\sin x)" />。两项相加的法则怎样用极限定义证明？</p>
@@ -58,6 +61,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=5&t=' 
 
   <section id="bounded-product" data-group="无穷小">
     <h2>定理 2 · 有界量乘无穷小</h2>
+    <PurposeCard ask="一个因子不停振荡、没有极限，乘积的极限怎么求？">只要振荡的因子有界，另一个因子趋于零，乘积就被压向零。这时不能用乘积的极限法则，要用这条定理。</PurposeCard>
     <div class="theorem"><h3>有界函数与无穷小的乘积</h3><p>在同一过程中，若 <MathFormula tex="\alpha \to 0" />，且 <MathFormula tex="|g|" /> 最终被某个固定常数 <MathFormula tex="M" /> 所界定，则 <MathFormula tex="\alpha g \to 0" />。因为 <MathFormula tex="|\alpha g| \le M|\alpha |" />，右边可以任意接近 0。<a class="tc" :href="replay(513)">定理 08:33</a></p></div>
     <LessonExample label="板书题">
       <p>求 <MathFormula tex="\lim_{x\to0}x\cos(\frac1x)" /> 和 <MathFormula tex="\lim_{n\to\infty}\frac{\sin n}{n}" />。</p>
@@ -89,6 +93,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=5&t=' 
 
   <section id="limit-error" data-group="无穷小">
     <h2>定理 3 · 极限值加上无穷小</h2>
+    <PurposeCard ask="怎样把“趋于某个数”写成可以计算的等式？">把函数写成极限值加误差。有了等式，就能对它做加减乘除，后面许多证明都从这一步开始。</PurposeCard>
     <div class="theorem"><h3>有限极限与无穷小的等价关系</h3><p>在同一过程中，<MathFormula tex="f(x) \to A" /> 的充要条件是能写成 <MathFormula tex="f(x) = A + \alpha (x)" />，其中 <MathFormula tex="\alpha (x) \to 0" />。<a class="tc" :href="replay(974)">定理 16:14</a></p></div>
     <p>正向用，令 <MathFormula tex="\alpha (x) = f(x) - A" />，极限定义就保证这个误差趋于 0。反向用，只要认出“常数 <MathFormula tex="+" /> 趋零误差”，就能读出极限。</p>
     <LessonExample label="板书题">
@@ -101,6 +106,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=5&t=' 
 
   <section id="infinite" data-group="无穷大">
     <h2>无穷大 · 绝对值和符号分开看</h2>
+    <PurposeCard ask="函数值无限增大时没有极限，该怎样描述？">无穷大不是一个数，它表示绝对值能超过你指定的任何界限。这个定义说清楚了函数以哪种方式没有极限。</PurposeCard>
     <p class="definition"><b>定义 2</b>　设 <MathFormula tex="f" /> 在 <MathFormula tex="x_{0}" /> 的某个去心邻域有定义。若任给 <MathFormula tex="M &gt; 0" />，都存在 <MathFormula tex="\delta &gt; 0" />，使 <MathFormula tex="0 &lt; |x - x_{0}| &lt; \delta" /> 时总有 <MathFormula tex="|f(x)| &gt; M" />，就称 <MathFormula tex="f" /> 为 <MathFormula tex="x \to x_{0}" /> 时的无穷大，记作 <MathFormula tex="f(x) \to \infty" />。<a class="tc" :href="replay(1060)">定义 17:40</a></p>
     <p>若最终总有 <MathFormula tex="f(x) &gt; M" />，记作 <MathFormula tex="+\infty" />；若最终总有 <MathFormula tex="f(x) &lt; -M" />，记作 <MathFormula tex="-\infty" />。<a class="tc" :href="replay(1168)">三种记号 19:28</a></p>
     <LessonExample label="板书题">
@@ -143,6 +149,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=5&t=' 
 
   <section id="reciprocals" data-group="两者的关系">
     <h2>定理 4 · 倒数连接无穷大与无穷小</h2>
+    <PurposeCard ask="分母趋于零或趋于无穷时，倒数会怎样？">取倒数可以在无穷小和无穷大之间互换。遇到分母趋于零的式子，可以先看它的倒数。</PurposeCard>
     <div class="theorem"><h3>倒数关系</h3><p>在同一过程中，若 <MathFormula tex="|f| \to +\infty" />，则 <MathFormula tex="\frac{1}{f} \to 0" />。反过来，若 <MathFormula tex="f \to 0" /> 且在趋近过程中最终处处非零，则 <MathFormula tex="|\frac{1}{f} | \to +\infty" />。<a class="tc" :href="replay(1658)">定理 27:38</a></p></div>
     <p>给定 <MathFormula tex="M &gt; 0" />，只要 <MathFormula tex="0 &lt; |f| &lt; \frac{1}{M}" />，就有 <MathFormula tex="|\frac{1}{f} | &gt; M" />。这一步同时解释了为什么要先检查分母非零，以及为什么还得另看符号。</p>
     <LessonExample label="板书题">

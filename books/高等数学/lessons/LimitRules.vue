@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=6&t=' + seconds
 </script>
 
@@ -6,6 +7,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=6&t=' 
 <article class="lesson-body">
   <section id="arithmetic" data-group="四则运算法则">
     <h2>定理 1 · 极限的四则运算</h2>
+    <PurposeCard ask="复杂式子的极限，能不能拆开一部分一部分地求？">可以，前提是每一部分的极限都存在，且分母的极限不为零。有了它，就不必每道题都回到定义。</PurposeCard>
     <div class="theorem"><h3>四则运算法则</h3>
           <p>在同一趋近过程中，先确认 <MathFormula tex="\lim f(x)=A" />、<MathFormula tex="\lim g(x)=B" /> 都存在且有限。此时可以分别求极限，再做下列运算。<a class="tc" :href="replay(79)">01:19</a></p>
           <p>和与差　<MathFormula tex="\lim(f\pm g)=A\pm B" /></p>
@@ -156,6 +158,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=6&t=' 
 
   <section id="composition" data-group="复合函数的极限">
     <h2>定理 2 · 复合函数的极限与例 11</h2>
+    <PurposeCard ask="函数套着函数，极限怎样求？">先求里层趋于多少，再看外层在那里的极限。换元求极限的依据就是它。</PurposeCard>
     <div class="theorem"><h3>复合函数的极限运算法则</h3>
           <p>设复合式在趋近过程中有定义。若内层 <MathFormula tex="g(x)\to u_0" />、外层 <MathFormula tex="\lim_{u\to u_0}f(u)=A" />，并且在充分靠近目标时内层始终满足 <MathFormula tex="g(x)\ne u_0" />，则 <MathFormula tex="f(g(x))\to A" />。最后一个条件保证内层的输出落在外层极限检查的去心邻域里。<a class="tc" :href="replay(2719)">45:19</a></p>
         </div>

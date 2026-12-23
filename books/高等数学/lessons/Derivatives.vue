@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 import SecantDemo from './SecantDemo.vue'
 const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=11&t=' + seconds
 </script>
@@ -18,6 +19,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=11&t='
   </section>
   <section id="definition" data-group="一点处的导数">
     <h2>定义 1 · 导数是差商的极限</h2>
+    <PurposeCard ask="怎样求某一瞬间变化得有多快？">平均速度要用一段时间来算，时间缩成一瞬就成了零除以零。导数用极限解决这个问题，得到瞬时变化率，也就是切线斜率。</PurposeCard>
     <div class="definition">
       <p>设 <MathFormula tex="f" /> 在 <MathFormula tex="x_0" /> 的某个邻域内有定义。若下面的极限存在且为有限实数，就称 <MathFormula tex="f" /> 在 <MathFormula tex="x_0" /> 处<strong>可导</strong>，该极限称为它在这一点的<strong>导数</strong>。 <a class="tc" :href="replay(325)">05:25</a></p>
       <MathFormula display tex="\begin{aligned}f'(x_0)&=\lim_{\Delta x\to0}\frac{\Delta y}{\Delta x}\\[4pt]&=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}.\end{aligned}" />
@@ -60,6 +62,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=11&t='
   </section>
   <section id="derivative-function" data-group="导函数">
     <h2>定义 2 · 从一个数到一个函数</h2>
+    <PurposeCard ask="每个点都要重新求一次极限吗？">不用。把各点的导数合成一个新函数，以后代入横坐标，就能得到该点的变化率。</PurposeCard>
     <div class="definition"><p>若 <MathFormula tex="f" /> 在开区间 <MathFormula tex="I" /> 内每一点都可导，给每个 <MathFormula tex="x\in I" /> 配上该点的导数，就得到一个新函数，叫作 <MathFormula tex="f" /> 的<strong>导函数</strong>，简称导数。 <a class="tc" :href="replay(1300)">21:40</a></p>
       <MathFormula display tex="y'=f'(x)=\frac{dy}{dx}=\frac{df(x)}{dx}" />
       <MathFormula display tex="f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h." />
@@ -131,6 +134,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=11&t='
   </section>
   <section id="one-sided" data-group="单侧导数">
     <h2>定义 3 · 左导数与右导数</h2>
+    <PurposeCard ask="曲线在尖角或端点处，变化率怎样计算？">分别从左右两侧算差商的极限。分段函数的接点就靠它检查。</PurposeCard>
     <div class="definition">
       <p>函数在 <MathFormula tex="x_0" /> 和它左侧的一段区间上有定义。只取 <MathFormula tex="h<0" />，若下列极限为有限值，就称它为<strong>左导数</strong>。 <a class="tc" :href="replay(2788)">46:28</a></p>
       <MathFormula display tex="f'_-(x_0)=\lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}h." />
@@ -151,6 +155,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=11&t='
   </section>
   <section id="criterion" data-group="单侧导数">
     <h2>定理 1 · 一点可导的充要条件</h2>
+    <PurposeCard ask="怎样判断函数在接点处可不可导？">左右导数都存在且相等才可导。若不相等，图像在该点通常有一个尖角。</PurposeCard>
     <div class="theorem">
       <h3>左右导数都存在且相等</h3>
       <p>设 <MathFormula tex="f" /> 在 <MathFormula tex="x_0" /> 的某个邻域内有定义。它在该点可导，当且仅当左右导数都存在且相等。此时 <a class="tc" :href="replay(3255)">54:15</a></p>
@@ -183,6 +188,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=11&t='
   </section>
   <section id="geometry" data-group="导数的几何意义">
     <h2>切线与法线的方程</h2>
+    <PurposeCard ask="知道变化率以后，怎样写出切线？">导数给出斜率，函数值给出切点，合起来就能写出切线方程。法线与它垂直，也随之确定。</PurposeCard>
     <p>设 <MathFormula tex="y=f(x)" /> 在 <MathFormula tex="x_0" /> 可导，切点是 <MathFormula tex="M(x_0,y_0)" />，其中 <MathFormula tex="y_0=f(x_0)" />。切线经过该点，斜率为 <MathFormula tex="f'(x_0)" />。把这两个条件写成点斜式，得到 <a class="tc" :href="replay(3750)">62:30</a></p>
     <MathFormula display tex="y-y_0=f'(x_0)(x-x_0)." />
     <p>过切点且垂直于切线的直线叫作<strong>法线</strong>。若 <MathFormula tex="f'(x_0)\ne0" />，两条直线的斜率互为负倒数，法线方程为</p>
@@ -224,6 +230,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=11&t='
   </section>
   <section id="continuity" data-group="可导与连续">
     <h2>定理 2 · 可导必连续</h2>
+    <PurposeCard ask="可导和连续，哪个要求更高？">可导更高。证明了可导就自动得到连续。反过来，发现函数不连续，就能立刻断定它不可导。</PurposeCard>
     <div class="theorem">
       <h3>可导是连续的充分条件</h3>
       <p>若函数 <MathFormula tex="f" /> 在 <MathFormula tex="x_0" /> 处可导，则 <MathFormula tex="f" /> 在 <MathFormula tex="x_0" /> 处必连续。因此，若该点不连续，就可以直接断定该点不可导。 <a class="tc" :href="replay(4570)">76:10</a></p>

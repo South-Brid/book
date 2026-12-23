@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' + seconds
 </script>
 
@@ -14,6 +15,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
         <figure class="example-plot"><img src="../assets/plots/reciprocal-samples.svg" alt="圆点只在正整数处，曲线经过这些点并填满它们之间的横坐标。"><figcaption>从左往右读，点和曲线都靠近横轴。比如 <MathFormula tex="x = 2.5" /> 时，函数还有高度 0.4，数列在这个横坐标上没有项。</figcaption></figure>
       </template>
     </LessonExample>
+    <PurposeCard ask="自变量越来越大时，怎样证明函数值稳定到某个数？">它是数列极限的连续版本。任意给定允许误差，都能找到一个界限，自变量越过它以后，误差全部达标。</PurposeCard>
     <p class="definition"><b><MathFormula tex="\varepsilon \text{–}X" /> 定义</b>　写作 <MathFormula tex="\lim\limits_{x\to +\infty} f(x) = A" />。任给误差 <MathFormula tex="\varepsilon &gt; 0" />，都能找到 <MathFormula tex="X &gt; 0" />，使定义域内所有 <MathFormula tex="x &gt; X" /> 都满足 <MathFormula tex="|f(x) - A| &lt; \varepsilon" />。<a class="tc" :href="replay(450)">定义 07:30</a></p>
     <LessonExample label="板书题">
       <p>对 <MathFormula tex="f(x)=\frac1x" />，如何为误差 <MathFormula tex="0.01" /> 和一般的 <MathFormula tex="\varepsilon&gt;0" /> 选择右端阈值？</p>
@@ -42,6 +44,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
   <section id="epsilon-delta" data-group="极限的定义">
     <h2>靠近一个点 · <MathFormula tex="\varepsilon \text{–}\delta" /> 定义</h2>
     <p>现在把横轴上的目标固定为 <MathFormula tex="x_{0}" />。先在纵轴指定容许误差 <MathFormula tex="\varepsilon" />，再在横轴找出半径 <MathFormula tex="\delta" />，使 <MathFormula tex="x" /> 从任意一侧靠近 <MathFormula tex="x_{0}" /> 时，函数值都落在指定的误差带内。</p>
+    <PurposeCard ask="不看那一点本身，怎样说清函数在它附近趋于多少？">函数在该点可以没有定义。这个定义只要求，自变量离目标点足够近时，函数值就能达到你指定的任意精度。</PurposeCard>
     <p class="definition"><b><MathFormula tex="\lim\limits_{x\to x_0} f(x) = A" /></b>　任给 <MathFormula tex="\varepsilon &gt; 0" />，都存在 <MathFormula tex="\delta &gt; 0" />，使定义域内每个满足 <MathFormula tex="0 &lt; |x - x_{0}| &lt; \delta" /> 的 <MathFormula tex="x" />，都有 <MathFormula tex="|f(x) - A| &lt; \varepsilon" />。这里假定定义域中有点可以任意接近 <MathFormula tex="x_{0}" />。<a class="tc" :href="replay(1026)">定义 17:06</a></p>
     <p><b>横着读</b>　<MathFormula tex="x" /> 落在 <MathFormula tex="(x_{0} - \delta , x_{0} + \delta )" /> 里，挖掉正中间的 <MathFormula tex="x_{0}" />。<br><b>竖着读</b>　<MathFormula tex="|f(x) - A| &lt; \varepsilon" /> 等价于 <MathFormula tex="A - \varepsilon &lt; f(x) &lt; A + \varepsilon" />。<MathFormula tex="A" /> 是目标高度，绝对值量的是距离。<a class="tc" :href="replay(1237)">几何意义 20:37</a></p>
   </section>
@@ -101,6 +104,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
   <section id="one-sided" data-group="定理">
     <h2>左右极限判别定理与例 4</h2>
     <p>从 <MathFormula tex="x_{0}" /> 的右边靠近，记作 <MathFormula tex="x \to x_{0}^{+}" />，只查 <MathFormula tex="x_{0} &lt; x &lt; x_{0} + \delta" />。从左边靠近，记作 <MathFormula tex="x \to x_{0}^{-}" />，只查 <MathFormula tex="x_{0} - \delta &lt; x &lt; x_{0}" />。上标指横轴上的来向。<a class="tc" :href="replay(2166)">右极限 36:06</a> · <a class="tc" :href="replay(2240)">左极限 37:20</a></p>
+    <PurposeCard ask="左右两边式子不同时，怎样判断极限存不存在？">分别从左边和右边靠近，各求一个极限，再比较是否相等。处理分段函数的分界点主要靠它。</PurposeCard>
     <div class="theorem">
     <h3>定理 · 左右极限判别</h3>
     <p>当点的两侧都有定义域中的点任意靠近它时，双侧极限等于 <MathFormula tex="A" />，当且仅当左极限和右极限都等于 <MathFormula tex="A" />。<a class="tc" :href="replay(2308)">判据 38:28</a></p>
@@ -124,6 +128,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
   <section id="properties" data-group="定理">
     <h2>函数极限的性质定理</h2>
     <p>趋近方式共有六种：<MathFormula tex="+\infty" />、<MathFormula tex="-\infty" />、<MathFormula tex="\infty" />、<MathFormula tex="x_{0}^{+}" />、<MathFormula tex="x_{0}^{-}" />、<MathFormula tex="x_{0}" />。选定同一种趋近方式，以下性质都适用。“最终”在有限点附近指 <MathFormula tex="x" /> 足够靠近目标点，在无穷远处指 <MathFormula tex="x" /> 走得足够远。<a class="tc" :href="replay(2445)">板书 40:45</a></p>
+    <PurposeCard ask="用不同方法求极限，会不会得到不同答案？">不会。只要极限存在，答案就只有一个，可以放心选最简便的方法。</PurposeCard>
     <div class="theorem">
     <h3>唯一性</h3>
     <p>在同一趋近方式下，若函数极限存在，则极限值唯一。</p>
@@ -134,6 +139,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
         <p>例如 <MathFormula tex="\arctan x" /> 在 <MathFormula tex="+\infty" /> 与 <MathFormula tex="-\infty" /> 处的趋近方式不同，两端可以有不同的极限。</p>
       </template>
     </LessonExample>
+    <PurposeCard ask="函数有极限，能保证它在附近不会冲到无穷大吗？">能，但只保证目标点附近。估计误差时，常用它给某个因子找一个固定的上界。</PurposeCard>
     <div class="theorem">
     <h3>局部有界性</h3>
     <p>若函数趋于有限的 <MathFormula tex="A" />，则在这一趋近过程中，函数值最终有界。</p>
@@ -145,6 +151,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
         <p>若极限 <MathFormula tex="A" /> 有限，取 <MathFormula tex="\varepsilon = 1" />，最终就有 <MathFormula tex="|f(x)| &lt; |A| + 1" />。<a class="tc" :href="replay(2519)">板书 41:59</a></p>
       </template>
     </LessonExample>
+    <PurposeCard ask="只知道极限是正数，能知道附近函数值的正负吗？">能。靠近目标点时，函数值和极限同号。后面判断极值、讨论符号时经常用到。</PurposeCard>
     <div class="theorem">
     <h3>局部保号性</h3>
     <p>若函数极限为正，则函数值最终为正；若极限为负，则函数值最终为负。</p>
@@ -156,6 +163,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
         <p>若 <MathFormula tex="A &gt; 0" />，取 <MathFormula tex="\varepsilon = \frac{A}{2}" />，最终 <MathFormula tex="f(x) &gt; \frac{A}{2} &gt; 0" />。反过来，若最终 <MathFormula tex="f(x) &gt; 0" /> 且极限存在，只能推出 <MathFormula tex="A \ge 0" />。<a class="tc" :href="replay(2679)">板书 44:39</a></p>
       </template>
     </LessonExample>
+    <PurposeCard ask="函数值有大小关系，极限的大小关系怎样？">大小顺序会保留，但严格的大于可能变成相等。由函数值的范围可以推出极限的范围。</PurposeCard>
     <div class="theorem">
     <h3>保不等式性</h3>
     <p>在同一趋近方式下，若 <MathFormula tex="f(x) \to A" />、<MathFormula tex="g(x) \to B" /> 且最终 <MathFormula tex="f(x) \le g(x)" />，则 <MathFormula tex="A \le B" />。</p>
@@ -171,6 +179,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
 
   <section id="heine" data-group="定理">
     <h2>海涅定理 · 用数列检验函数极限</h2>
+    <PurposeCard ask="怎样证明一个函数没有极限？">把函数极限换成数列来检查。找到两列靠近目标点的数，若函数值趋于不同的结果，极限就不存在。</PurposeCard>
     <div class="theorem">
     <h3>海涅定理</h3>
     <p>设定义域中的点能任意接近 <MathFormula tex="x_{0}" />（且异于 <MathFormula tex="x_{0}" />）。<MathFormula tex="\lim\limits_{x\to x_0} f(x) = A" />，当且仅当对<b>每一列</b>趋于 <MathFormula tex="x_{0}" /> 的定义域内的点 <MathFormula tex="x_{n}" />（<MathFormula tex="x_{n} \ne x_{0}" />），都有 <MathFormula tex="f(x_{n}) \to A" />。<a class="tc" :href="replay(2958)">定理 49:18</a></p>

@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=10&t=' + seconds
 </script>
 
@@ -6,6 +7,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=10&t='
 <article class="lesson-body">
   <section id="arithmetic" data-group="初等函数的连续性">
     <h2>定理 1 · 连续函数的四则运算</h2>
+    <PurposeCard ask="每遇到一个新函数，都要用定义检查连续吗？">不用。连续函数加减乘除后仍然连续，只需留意分母为零的点。</PurposeCard>
     <div class="theorem"><h3>同一点处的和、差、积与商</h3>
       <p>若 <MathFormula tex="f,g" /> 都在 <MathFormula tex="x_0" /> 连续，则 <MathFormula tex="f+g,f-g,fg" /> 在该点连续。若还有 <MathFormula tex="g(x_0)\ne0" />，则商 <MathFormula tex="\frac{f}{g}" /> 也在该点连续。 <a class="tc" :href="replay(15)">00:15</a></p>
     </div>
@@ -19,6 +21,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=10&t='
   </section>
   <section id="inverse" data-group="初等函数的连续性">
     <h2>定理 2 · 反函数的连续性</h2>
+    <PurposeCard ask="原来的曲线没有断开，反函数的曲线会断开吗？">不会，前提是原函数严格单调。反三角函数、对数函数的连续性可以这样得到。</PurposeCard>
     <div class="theorem"><h3>严格单调的连续函数可反解</h3><p>若 <MathFormula tex="f" /> 在区间 <MathFormula tex="I" /> 上严格单调且连续，则反函数 <MathFormula tex="f^{-1}" /> 在对应的值域 <MathFormula tex="f(I)" /> 上连续，单调方向与原函数相同。 <a class="tc" :href="replay(240)">04:00</a></p></div>
     <LessonExample label="板书例 · 从正弦到反正弦">
       <p>正弦函数限制在哪个常用区间就能反解？说明反正弦的定义域、单调性和连续性。 <a class="tc" :href="replay(315)">05:15</a></p>
@@ -31,12 +34,14 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=10&t='
   </section>
   <section id="composition" data-group="初等函数的连续性">
     <h2>定理 3 · 复合函数的连续性</h2>
+    <PurposeCard ask="函数套函数，整体还连续吗？">里层连续，外层在对应的位置也连续，整体就连续，不必重新用定义证明。</PurposeCard>
     <div class="theorem"><h3>先确定内层趋向哪里</h3><p>设复合函数在所考察的邻域内有定义。若 <MathFormula tex="g" /> 在 <MathFormula tex="x_0" /> 连续，且 <MathFormula tex="f" /> 在 <MathFormula tex="u_0=g(x_0)" /> 连续，则 <MathFormula tex="f\circ g" /> 在 <MathFormula tex="x_0" /> 连续。 <a class="tc" :href="replay(390)">06:30</a></p>
       <MathFormula display tex="\lim_{x\to x_0} f(g(x))=f\!\left(\lim_{x\to x_0}g(x)\right)=f(g(x_0))." />
     </div>
     <LessonExample label="板书例 · 正弦的三次方"><p>求 <MathFormula tex="\lim_{x\to0}(\sin x)^3" />。 <a class="tc" :href="replay(465)">07:45</a></p>
       <template #solution><p>内层正弦连续，<MathFormula tex="\sin x\to\sin0=0" />。外层立方函数在零点连续，定理 3 给出极限为 <MathFormula tex="(\sin0)^3=0" />。</p></template>
     </LessonExample>
+    <PurposeCard ask="求极限时，能不能先算函数里面的极限？">外层函数连续就可以。许多含对数、根号、指数的极限，都靠这一步把计算移到里面。</PurposeCard>
     <div class="theorem"><h3>推论 1 · 将极限移入连续的外层函数</h3><p>若复合式在去心邻域内有定义，<MathFormula tex="g(x)\to u_0" />，且 <MathFormula tex="f" /> 在 <MathFormula tex="u_0" /> 连续，则 <MathFormula tex="f(g(x))\to f(u_0)" />。这里仅需内层有极限，内层在该点可以没有定义。 <a class="tc" :href="replay(565)">09:25</a></p></div>
     <LessonExample label="例 1 · 两个根式的极限"><p>分别求 <MathFormula tex="\lim_{x\to3}\sqrt{\frac{x-3}{x^2-9}}" /> 与 <MathFormula tex="\lim_{x\to\infty}\sqrt{2-\frac{\sin x}{x}}" />。 <a class="tc" :href="replay(615)">10:15</a></p>
       <template #solution><p>第一式在 <MathFormula tex="3" /> 的去心邻域内可约去 <MathFormula tex="x-3" />，根号内成为 <MathFormula tex="\frac{1}{x+3}\to\frac16" />。平方根在这个正数处连续，由推论 1 得 <MathFormula tex="\sqrt{\frac16}=\frac{\sqrt6}{6}" />。</p>
@@ -45,7 +50,9 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=10&t='
   </section>
   <section id="elementary" data-group="初等函数的连续性">
     <h2>定理 4、5 · 初等函数在定义域内连续</h2>
+    <PurposeCard ask="最常用的那些函数，在哪里可以直接代入？">在定义域内都连续，所以求极限时代入数值即可。</PurposeCard>
     <div class="theorem"><h3>定理 4 · 基本初等函数</h3><p>常函数、幂函数、指数函数、对数函数、三角函数和反三角函数都在各自定义域内连续。对数 <MathFormula tex="\log_a x" /> 要求 <MathFormula tex="a>0,\ a\ne1,\ x>0" />。平方根在 <MathFormula tex="[0,+\infty)" /> 上连续，在零点从右侧考察。 <a class="tc" :href="replay(765)">12:45</a></p></div>
+    <PurposeCard ask="由基本函数拼成的复杂式子，能直接代入求极限吗？">只要目标点在它的定义区间内就可以。这就是平时“先代入试试”的依据。</PurposeCard>
     <div class="theorem"><h3>定理 5 · 初等函数</h3><p>由基本初等函数经过有限次四则运算和复合得到的初等函数，在其定义域内连续。因此在定义域内的聚点 <MathFormula tex="x_0" />，沿定义域取极限有 <MathFormula tex="\lim_{x\to x_0}f(x)=f(x_0)" />。 <a class="tc" :href="replay(945)">15:45</a></p></div>
     <p>代入前先检查定义域。例如 <MathFormula tex="\frac{\sin x}{x}" /> 和 <MathFormula tex="(1+x)^{\frac1x}" /> 在零点都没有定义，求它们在零点的极限要用其他依据。 <a class="tc" :href="replay(1085)">18:05</a></p>
     <LessonExample label="例 2 · 对数与余弦的商"><p>求 <MathFormula tex="\lim_{x\to0}\frac{\ln(1+x^2)}{\cos x}" />。 <a class="tc" :href="replay(1140)">19:00</a></p>
@@ -66,6 +73,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=10&t='
   </section>
   <section id="variable-power" data-group="初等函数的连续性">
     <h2>幂指函数 · 底数和指数同时变化</h2>
+    <PurposeCard ask="底数和指数都在变，极限怎样求？">把它改写成指数函数，指数从肩膀上移下来变成乘积，就能用已有的法则。</PurposeCard>
     <div class="theorem"><h3>正底数的幂可以转化为指数函数</h3><p>在同一极限过程中，若 <MathFormula tex="u(x)>0" />，<MathFormula tex="u(x)\to a>0" /> 且 <MathFormula tex="v(x)\to b\in\mathbb R" />，则 <MathFormula tex="u(x)^{v(x)}\to a^b" />。 <a class="tc" :href="replay(1590)">26:30</a></p></div>
     <p>由对数连续，<MathFormula tex="\ln u(x)\to\ln a" />，再由乘积极限得到 <MathFormula tex="v(x)\ln u(x)\to b\ln a" />。最后利用指数函数连续，<MathFormula tex="e^{v(x)\ln u(x)}\to e^{b\ln a}=a^b" />。</p>
     <LessonExample label="重看例 4 · 哪一步可以分别取极限"><p>在例 4 的改写中，哪一层幂满足上述条件？ <a class="tc" :href="replay(1785)">29:45</a></p>
@@ -73,7 +81,9 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=10&t='
   </section>
   <section id="extrema" data-group="闭区间上连续函数的性质">
     <h2>定理 6、7 · 有界性与最值</h2>
+    <PurposeCard ask="怎样保证函数值不会冲到无穷大？">有限闭区间加上连续，就能保证。不必画图，也不必算出具体范围。</PurposeCard>
     <div class="theorem"><h3>定理 6 · 有界性定理</h3><p>若 <MathFormula tex="f" /> 在有限闭区间 <MathFormula tex="[a,b]" /> 上连续，则存在常数 <MathFormula tex="K" />，使每个 <MathFormula tex="x\in[a,b]" /> 都满足 <MathFormula tex="|f(x)|\le K" />。同一个界要管住整个区间。 <a class="tc" :href="replay(1890)">31:30</a></p></div>
+    <PurposeCard ask="怎样确定最大值和最小值真的取得到？">求最值前要先知道它存在。这条定理给出保证，后面证明罗尔定理也从这里开始。</PurposeCard>
     <div class="theorem"><h3>定理 7 · 最大值与最小值定理</h3><p>在同样条件下，存在 <MathFormula tex="x_m,x_M\in[a,b]" />，使 <MathFormula tex="f(x_m)\le f(x)\le f(x_M)" /> 对全区间成立。上下界可以选为函数实际取到的两个值。 <a class="tc" :href="replay(1965)">32:45</a></p></div>
 
       <figure class="example-plot"><img src="../assets/plots/continuous-extrema.svg" alt="闭区间上的曲线，标出最大值、最小值和两个端点"><figcaption>从最高和最低的实心点向纵轴读数。两个最值都可能在区间内部取得，单比较端点会漏掉它们。</figcaption></figure>
@@ -85,6 +95,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=10&t='
   </section>
   <section id="intermediate" data-group="闭区间上连续函数的性质">
     <h2>定理 8 · 介值定理</h2>
+    <PurposeCard ask="连续变化时，会不会跳过某个中间值？">不会。温度从十度连续升到二十度，途中必然经过十五度。它用来证明某个值一定能取到。</PurposeCard>
     <div class="theorem"><h3>端点函数值之间的每个值都能取到</h3><p>设 <MathFormula tex="f" /> 在 <MathFormula tex="[a,b]" /> 上连续，且 <MathFormula tex="f(a)\ne f(b)" />。对严格介于两端函数值之间的任意数 <MathFormula tex="\mu" />，至少存在一个 <MathFormula tex="\xi\in(a,b)" />，使 <MathFormula tex="f(\xi)=\mu" />。 <a class="tc" :href="replay(2115)">35:15</a></p></div>
 
       <figure class="example-plot"><img src="../assets/plots/continuous-intermediate.svg" alt="连续曲线与同一水平线相交三次，标有端点和交点"><figcaption>先在两端高度之间选一条水平线，再从交点向横轴读位置。图中三个位置都取到同一个值。</figcaption></figure>
@@ -92,6 +103,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=10&t='
   </section>
   <section id="zeros" data-group="闭区间上连续函数的性质">
     <h2>推论 2 · 零点定理</h2>
+    <PurposeCard ask="方程解不出来，怎样知道它有没有根？">找两个点，使函数值一正一负，中间就至少有一个根。二分法求近似根也依靠它。</PurposeCard>
     <div class="theorem"><h3>连续且端点异号，内部至少有一个零点</h3><p>使 <MathFormula tex="f(\xi)=0" /> 的自变量 <MathFormula tex="\xi" /> 称为零点。若 <MathFormula tex="f" /> 在 <MathFormula tex="[a,b]" /> 上连续且 <MathFormula tex="f(a)f(b)<0" />，在介值定理中取 <MathFormula tex="\mu=0" />，就得到某个 <MathFormula tex="\xi\in(a,b)" /> 满足 <MathFormula tex="f(\xi)=0" />。 <a class="tc" :href="replay(2490)">41:30</a></p></div>
     <p>把介值图中的水平线看作零高度，同一条曲线可以多次穿过它。零点定理保证存在性，证明唯一性还需要严格单调等条件。 <a class="tc" :href="replay(2565)">42:45</a></p>
     <LessonExample label="例 5 · 指数方程的实根"><p>证明方程 <MathFormula tex="e^{3x}-x=2" /> 在 <MathFormula tex="(0,1)" /> 内至少有一个实根。 <a class="tc" :href="replay(2690)">44:50</a></p>

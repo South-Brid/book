@@ -1,3 +1,6 @@
+<script setup>
+import PurposeCard from './PurposeCard.vue'
+</script>
 
 <template>
 <article class="lesson-body">
@@ -89,6 +92,7 @@
 
 <section id="inverse" data-group="运算、复合与反函数">
     <h2>反函数：从 <MathFormula tex="y" /> 倒推 <MathFormula tex="x" /></h2>
+    <PurposeCard ask="已知结果，怎样倒推出原来的输入？">函数由输入算输出，反函数由输出找回输入。只有每个输出对应唯一的输入，才倒推得回去。</PurposeCard>
     <p>若原函数值域中的每个 <MathFormula tex="y" /> 都恰好来自一个 <MathFormula tex="x" />，则定义 <MathFormula tex="f^{-1}(y) = x" />。它把值域映回定义域。交换图上各点的两个坐标，原图就关于 <MathFormula tex="y = x" /> 映成反函数图像。</p>
     <LessonExample label="板书题">
       <p>求 <MathFormula tex="y=2x" /> 的反函数。</p>
@@ -151,6 +155,7 @@
     </LessonExample>
     <h3>单调</h3>
     <p>同一区间任取 <MathFormula tex="x_{1} &lt; x_{2}" />，比 <MathFormula tex="f(x_{1})" /> 和 <MathFormula tex="f(x_{2})" />。</p>
+    <PurposeCard ask="怎样快速判断一个函数有没有反函数？">不必逐个检查输出是否重复。只要函数一路上升或一路下降，就一定能倒推，反函数的升降方向也随之确定。</PurposeCard>
     <div class="theorem">
     <h3>定理 · 严格单调函数的反函数</h3>
     <p>若 <MathFormula tex="f" /> 在区间 <MathFormula tex="I" /> 上严格单调，则它在值域 <MathFormula tex="f(I)" /> 上有反函数。<MathFormula tex="f" /> 严格递增时，反函数也严格递增；严格递减时，反函数也严格递减。</p>

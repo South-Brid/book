@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=12&t=' + seconds
 </script>
 
@@ -7,6 +8,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=12&t='
   <section id="arithmetic" data-group="和、差、积、商">
     <h2>定理 1 · 四则运算的求导法则</h2>
     <p>求导时，先看得到函数值的最后一步运算。两个函数相加，可以分别求导再相加。两个函数相乘时，每个因子的变化都会影响乘积，因此要保留两项。</p>
+    <PurposeCard ask="复杂式子求导，每次都要回到定义吗？">不用。先分别求各部分的导数，再按法则组合。要特别记住，乘积的导数不等于导数的乘积。</PurposeCard>
     <div class="theorem">
       <h3>定理 1 · 两个函数在同一点可导</h3>
       <p>若 <MathFormula tex="u=u(x)" /> 和 <MathFormula tex="v=v(x)" /> 都在点 <MathFormula tex="x" /> 处可导，则它们的和、差、积在该点可导。若还有 <MathFormula tex="v(x)\ne0" />，商也在该点可导。 <a class="tc" :href="replay(5)">00:05</a></p>
@@ -80,6 +82,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=12&t='
 
   <section id="inverse" data-group="反函数的求导法则">
     <h2>定理 2 · 对应点处的导数互为倒数</h2>
+    <PurposeCard ask="反函数的式子不好处理，怎样求它的导数？">借用原函数的导数，取倒数即可。反三角函数的导数就是这样得到的。</PurposeCard>
     <div class="theorem">
       <h3>定理 2 · 反函数求导</h3>
       <p>设 <MathFormula tex="x=f(y)" /> 在区间 <MathFormula tex="I_y" /> 内严格单调、可导，且 <MathFormula tex="f'(y)\ne0" />。那么反函数 <MathFormula tex="y=f^{-1}(x)" /> 在对应的区间 <MathFormula tex="I_x=f(I_y)" /> 内也可导，且有式 <MathFormula tex="(2\text{-}1)" />。 <a class="tc" :href="replay(785)">13:05</a></p>
@@ -157,6 +160,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=12&t='
 
   <section id="chain" data-group="复合函数的求导法则">
     <h2>定理 3 · 链式法则</h2>
+    <PurposeCard ask="函数一层套一层，怎样求导？">从外到内逐层求导，再全部相乘。它解决了绝大多数实际函数的求导，也是神经网络反向传播的数学依据。</PurposeCard>
     <div class="theorem">
       <h3>定理 3 · 每一层都在对应的输入处可导</h3>
       <p>若 <MathFormula tex="u=g(x)" /> 在点 <MathFormula tex="x" /> 处可导，<MathFormula tex="y=f(u)" /> 在 <MathFormula tex="u=g(x)" /> 处可导，则复合函数 <MathFormula tex="y=f(g(x))" /> 在点 <MathFormula tex="x" /> 处可导。由式 <MathFormula tex="(2\text{-}7)" />， <a class="tc" :href="replay(1745)">29:05</a></p>
@@ -261,6 +265,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=12&t='
 
   <section id="powers" data-group="基本求导法则与导数公式">
     <h2>公式 1、2 · 常数与幂函数</h2>
+    <PurposeCard ask="最常见的函数，导数能不能直接写出来？">可以。把用定义推过的结果整理成公式，再配合四则法则和链式法则，就能求出常见函数的导数。</PurposeCard>
     <p>设 <MathFormula tex="C" /> 和 <MathFormula tex="\mu" /> 均为常数。对任意实数指数，幂函数公式在 <MathFormula tex="x>0" /> 时统一成立。具体指数还可能允许负数或零。 <a class="tc" :href="replay(2795)">46:35</a></p>
     <div class="formula-pairs">
       <MathFormula display tex="(1)\quad(C)'=0" />

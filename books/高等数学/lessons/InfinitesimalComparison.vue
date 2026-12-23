@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=8&t=' + seconds
 </script>
 
@@ -7,6 +8,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=8&t=' 
   <section id="order" data-group="无穷小的阶">
     <h2>定义 1 · 用比值比较无穷小</h2>
     <p>两个量都趋于零，它们靠近零的速度仍可能不同。先写明趋近过程，再选一个量作比较的基准。 <a class="tc" :href="replay(34)">00:34</a></p>
+    <PurposeCard ask="都趋于零，怎样知道谁更快？">用除法比较。比值趋于零，说明分子快得多，和分母相比可以忽略。泰勒公式里的误差也是用这种方式描述的。</PurposeCard>
     <div class="theorem">
       <h3>高阶与低阶</h3>
       <p>在<b>同一趋近过程</b>中，设 <MathFormula tex="\alpha\to0" />、<MathFormula tex="\beta\to0" />，并且在所考察的去心邻域内 <MathFormula tex="\alpha\ne0" />。把要比较的量 <MathFormula tex="\beta" /> 放在分子，把基准量 <MathFormula tex="\alpha" /> 放在分母。</p>
@@ -28,6 +30,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=8&t=' 
 
   <section id="same-order" data-group="无穷小的阶">
     <h2>同阶、指定阶数与等价</h2>
+    <PurposeCard ask="两个量趋于零的快慢差不多，怎样表示？">比值稳定在一个非零常数，说明两者一直保持大致固定的倍数，谁也不能忽略。</PurposeCard>
     <div class="theorem"><h3>同阶无穷小</h3>
       <p>沿用定义 1 的前提。若 <MathFormula tex="\frac{\beta}{\alpha}\to c" />，其中 <MathFormula tex="c" /> 是有限且非零的常数，则 <MathFormula tex="\beta" /> 与 <MathFormula tex="\alpha" /> 同阶。常数可以为负。 <a class="tc" :href="replay(330)">05:30</a></p>
     </div>
@@ -35,9 +38,11 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=8&t=' 
       <p>当 <MathFormula tex="x\to0" /> 时，分别比较 <MathFormula tex="2x" /> 与 <MathFormula tex="3x" />、<MathFormula tex="2x" /> 与 <MathFormula tex="x" /> 的阶。 <a class="tc" :href="replay(393)">06:33</a></p>
       <template #solution><p>两个比值分别趋于 <MathFormula tex="\frac23" /> 和 <MathFormula tex="2" />。两组都是同阶无穷小，两组的比值也都没有趋于一。</p></template>
     </LessonExample>
+    <PurposeCard ask="怎样给趋于零的速度分等级？">拿一个基准量的若干次方来比，次数就是等级。等级越高，趋于零越快。</PurposeCard>
     <div class="theorem"><h3>关于基准量的阶数</h3>
       <p>设 <MathFormula tex="k>0" />，且 <MathFormula tex="\alpha^k" /> 在所考察的范围内有定义。如果 <MathFormula tex="\frac{\beta}{\alpha^k}\to c" />，其中 <MathFormula tex="0<|c|<+\infty" />，称 <MathFormula tex="\beta" /> 是关于 <MathFormula tex="\alpha" /> 的 <MathFormula tex="k" /> 阶无穷小。当 <MathFormula tex="c=1" /> 时还能直接写出等价关系 <MathFormula tex="\beta\sim\alpha^k" />。 <a class="tc" :href="replay(465)">07:45</a></p>
     </div>
+    <PurposeCard ask="能不能用简单的式子代替复杂的式子？">当两者的比值趋于一时，在乘除运算中可以。这为求极限时的替换做好准备。</PurposeCard>
     <div class="theorem"><h3>等价无穷小</h3>
       <p>若 <MathFormula tex="\frac{\beta}{\alpha}\to1" />，则称 <MathFormula tex="\beta" /> 与 <MathFormula tex="\alpha" /> 等价，记作 <MathFormula tex="\beta\sim\alpha" />。它是同阶的特殊情形。符号中的近似是<b>相对</b>的，因为 <MathFormula tex="\frac{\beta-\alpha}{\alpha}=\frac{\beta}{\alpha}-1\to0" />。 <a class="tc" :href="replay(478)">07:58</a></p>
     </div>
@@ -75,6 +80,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=8&t=' 
 
   <section id="formulas" data-group="等价无穷小">
     <h2>常用等价式 · 先检查内层量</h2>
+    <PurposeCard ask="求极限时，哪些复杂函数可以换成简单的幂？">这几个式子把正弦、对数、指数和根式换成幂函数，换完以后往往可以直接约分。</PurposeCard>
     <p>以下各行都要求 <MathFormula tex="u\to0" />，三角函数的角以弧度计。在表达式有定义的范围内使用这些公式。</p>
     <ul>
       <li><b>三角与反三角。</b> <MathFormula tex="\sin u\sim u" />，<MathFormula tex="\tan u\sim u" />，<MathFormula tex="\arcsin u\sim u" />，<MathFormula tex="\arctan u\sim u" />。余弦要留意二次项和符号：<MathFormula tex="1-\cos u\sim\frac{u^2}{2}" />，<MathFormula tex="\cos u-1\sim-\frac{u^2}{2}" />。 <a class="tc" :href="replay(1351)">22:31</a></li>
@@ -99,6 +105,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=8&t=' 
 
   <section id="replacement" data-group="等价替换">
     <h2>定理 1 · 商的极限中替换等价因子</h2>
+    <PurposeCard ask="求商的极限，怎样避开繁琐的变形？">把分子、分母中的因式换成更简单的等价量，极限不变。只能替换乘除因式，加减中的某一项不能随意替换。</PurposeCard>
     <div class="theorem"><h3>等价无穷小替换定理</h3>
       <p>在同一趋近过程中，设 <MathFormula tex="\alpha\sim\widetilde{\alpha}" />、<MathFormula tex="\beta\sim\widetilde{\beta}" />，有关商在去心邻域内有定义。若替换后的商 <MathFormula tex="\frac{\widetilde{\beta}}{\widetilde{\alpha}}" /> 的极限存在，则原商的极限也存在，且二者相等。 <a class="tc" :href="replay(1940)">32:20</a></p>
       <MathFormula display tex="\lim\frac{\beta}{\alpha}=\lim\frac{\widetilde{\beta}}{\widetilde{\alpha}}." />

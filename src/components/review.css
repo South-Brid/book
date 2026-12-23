@@ -17,3 +17,27 @@
   .review-table .review-math{padding:0 14px;border:0}
   .review-table td:last-child{padding:4px 14px 12px}
 }
+.review-cards{display:grid;gap:14px;margin:0 0 18px;padding:0;list-style:none}
+.review-cards>li{min-width:0;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface,#fff)}
+.review-name{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:18px;font-weight:700;line-height:1.5}
+.review-name>span{padding:0 9px;border-radius:6px;background:var(--panel);color:var(--ink);font-size:13px;line-height:1.8}
+.review-name>[data-kind="定理"],.review-name>[data-kind="推论"]{background:var(--deep,var(--accent));color:#fff}
+.review-name a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.review-name a:hover{color:var(--accent)}
+.review-cards p{padding:0}
+.review-cards .review-ask{margin:4px 0;color:#04715c}
+.review-result{padding:6px 14px;border-radius:10px;background:var(--tint,var(--panel));font-size:18px}
+.review-result>span{display:block;overflow-x:auto;padding-block:.3em}
+.review-result math{math-style:normal}
+.review-cards .review-when{display:flex;gap:12px;margin:0 0 10px;font-size:15px;line-height:1.75}
+.review-when b{flex:none;color:var(--muted)}
+.review-more{margin:0 0 28px}
+.review-more>summary{padding:8px 0;color:var(--accent);cursor:pointer}
+@media(max-width:560px){
+  .review-cards>li{padding:14px 12px}
+  .review-result{padding:4px 8px;font-size:16px}
+  .review-cards .review-when{display:block}
+  .review-when b{display:block}
+}
+.review-result mtable[columnalign="right left"] mtd:first-child{text-align:right;padding-right:0}
+.review-result mtable[columnalign="right left"] mtd:last-child{text-align:left;padding-left:0}

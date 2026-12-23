@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 import SheetGrowth from './SheetGrowth.vue'
 import DifferentialTangent from './DifferentialTangent.vue'
 
@@ -30,6 +31,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=15&t='
     <h2>定义 1 · 可微与微分</h2>
     <p>把起点 <MathFormula tex="x_0" /> 固定，自变量的变化量记为 <MathFormula tex="\Delta x" />。函数的<strong>实际增量</strong>等于终点函数值减去起点函数值。 <a class="tc" :href="replay(171)">02:51</a> <a class="tc" :href="replay(189)">03:09</a></p>
     <MathFormula display tex="\Delta y=f(x_0+\Delta x)-f(x_0)." />
+    <PurposeCard ask="输入变了一点，怎样快速估计输出变了多少？">精确的增量往往很难算。微分取出其中与输入变化成正比的主要部分，剩下的误差高阶地小。</PurposeCard>
     <div class="definition">
       <p><strong>定义 1</strong>　设 <MathFormula tex="y=f(x)" /> 在某区间内有定义，点 <MathFormula tex="x_0" /> 和 <MathFormula tex="x_0+\Delta x" /> 均在此区间内。若存在与 <MathFormula tex="\Delta x" /> 无关的常数 <MathFormula tex="A" />，使得当 <MathFormula tex="\Delta x\to0" /> 时， <a class="tc" :href="replay(225)">03:45</a></p>
       <MathFormula display tex="\Delta y=A\Delta x+o(\Delta x)," />
@@ -60,6 +62,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=15&t='
 
   <section id="equivalence" data-group="几何意义与可微条件">
     <h2>定理 1 · 一元函数可微的充要条件</h2>
+    <PurposeCard ask="怎样判断函数能不能用微分来近似？">求导就行。对一元函数，可导与可微等价，微分的系数恰好是导数。</PurposeCard>
     <div class="theorem">
       <h3>可微与可导等价</h3>
       <p>设一元函数 <MathFormula tex="y=f(x)" /> 在 <MathFormula tex="x_0" /> 的邻域内有定义。它在该点可微的充分必要条件是它在该点可导。此时定义 1 中的系数唯一，等于 <MathFormula tex="f'(x_0)" />。 <a class="tc" :href="replay(543)">09:03</a></p>
@@ -199,6 +202,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=15&t='
 
   <section id="rules" data-group="基本公式与四则运算">
     <h2>和差、乘积、常数倍与商的微分</h2>
+    <PurposeCard ask="求微分需要另背一套法则吗？">不需要，它们与求导法则一一对应。会求导，就能写出微分。</PurposeCard>
     <div class="theorem">
       <h3>微分的四则运算法则</h3>
       <p>设 <MathFormula tex="u=u(x)" /> 和 <MathFormula tex="v=v(x)" /> 在同一点可导，<MathFormula tex="C" /> 为常数。商的微分还要求该点 <MathFormula tex="v\ne0" />。 <a class="tc" :href="replay(1563)">26:03</a></p>
@@ -256,6 +260,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=15&t='
     <MathFormula display tex="\begin{aligned}dy&=\frac{dy}{dx}\,dx\\[3pt]&=f'(u)g'(x)\,dx.\end{aligned}" />
     <p>观察最后两个因子。它们合在一起恰好是内层函数的微分，于是可以写回第一种形式。 <a class="tc" :href="replay(2055)">34:15</a> <a class="tc" :href="replay(2061)">34:21</a></p>
     <MathFormula display tex="du=g'(x)\,dx,\qquad dy=f'(u)\,du." />
+    <PurposeCard ask="变量是中间变量时，微分的写法要不要改？">不用改。因此可以从外到内一层层展开，不必先分清谁是自变量。换元积分法也要用到它。</PurposeCard>
     <div class="theorem">
       <h3>复合函数的微分法则 · 一阶微分形式不变性</h3>
       <p>在各层于对应点可导的条件下，无论 <MathFormula tex="u" /> 是自变量还是可导的中间变量，<MathFormula tex="y=f(u)" /> 的一阶微分都可以写成 <a class="tc" :href="replay(2091)">34:51</a> <a class="tc" :href="replay(2097)">34:57</a></p>
@@ -317,6 +322,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=15&t='
 
   <section id="linearization" data-group="微分的近似计算">
     <h2>从估计增量到估计函数值</h2>
+    <PurposeCard ask="没有计算器，怎样估算复杂的函数值？">在附近找一个好算的点，用那里的切线代替曲线。它就是一次的泰勒公式，离得越近通常越准。</PurposeCard>
     <div class="theorem">
       <h3>近似公式与适用条件</h3>
       <p>设 <MathFormula tex="y=f(x)" /> 在 <MathFormula tex="x_0" /> 处可导，且 <MathFormula tex="f'(x_0)\ne0" />。当 <MathFormula tex="|\Delta x|" /> 很小时，可用微分估计增量。 <a class="tc" :href="replay(2625)">43:45</a></p>

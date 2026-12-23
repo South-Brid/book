@@ -1,4 +1,5 @@
 <script setup>
+import PurposeCard from './PurposeCard.vue'
 const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=7&t=' + seconds
 </script>
 
@@ -6,6 +7,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=7&t=' 
 <article class="lesson-body">
   <section id="squeeze-sequences" data-group="夹逼准则">
     <h2>准则 I · 数列的夹逼准则</h2>
+    <PurposeCard ask="式子很难直接算，能不能绕过去求极限？">找两个容易算的式子，从上下两边夹住它。两边趋于同一个数，中间也只能趋于这个数。</PurposeCard>
     <div class="theorem">
       <h3>夹在同一极限之间</h3>
       <p>只要从某一项起一直有 <MathFormula tex="a_n\le c_n\le b_n" />，并且 <MathFormula tex="\lim_{n\to\infty}a_n=\lim_{n\to\infty}b_n=a" />，就有 <MathFormula tex="\lim_{n\to\infty}c_n=a" />。前面有限项的大小关系不影响结论。 <a class="tc" :href="replay(51)">00:51</a></p>
@@ -26,6 +28,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=7&t=' 
 
   <section id="squeeze-functions" data-group="夹逼准则">
     <h2>准则 I′ · 函数的夹逼准则</h2>
+    <PurposeCard ask="自变量连续变化时，夹逼的办法还能用吗？">能用，只要在目标点附近始终夹得住。处理带有正弦、取整等难以化简的函数时很有用。</PurposeCard>
     <div class="theorem"><h3>同一趋近过程中的两个界</h3>
       <p>若在 <MathFormula tex="x_0" /> 的某个去心邻域内有 <MathFormula tex="f(x)\le h(x)\le g(x)" />，且 <MathFormula tex="x\to x_0" /> 时两侧函数都趋于同一个有限值 <MathFormula tex="A" />，则 <MathFormula tex="\lim_{x\to x_0}h(x)=A" />。只考察单侧极限时，大小关系在相应一侧成立即可。 <a class="tc" :href="replay(421)">07:01</a></p>
     </div>
@@ -34,6 +37,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=7&t=' 
 
   <section id="monotone" data-group="单调有界准则">
     <h2>准则 II · 单调有界数列必有极限</h2>
+    <PurposeCard ask="连极限是多少都猜不到，怎样知道它存在？">只看两件事，数列是否一直朝一个方向走，是否有界。先确认极限存在，再从递推式解出它的值。</PurposeCard>
     <div class="theorem"><h3>单调有界定理</h3>
       <p>单调递增且有上界的数列收敛。单调递减且有下界的数列也收敛。这一步保证有限极限存在。具体的极限值要结合数列本身求出。 <a class="tc" :href="replay(473)">07:53</a></p>
     </div>
@@ -55,6 +59,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=7&t=' 
 
   <section id="sine-limit" data-group="第一重要极限">
     <h2>第一重要极限 · 弧度趋于零</h2>
+    <PurposeCard ask="正弦和多项式放在一起，零比零时怎样算？">代数方法无法约掉正弦。这个极限告诉我们，角很小时正弦值和弧度几乎相同，含三角函数的零比零型常靠它化简。</PurposeCard>
     <div class="theorem"><h3>第一重要极限</h3><p>角用弧度表示。当 <MathFormula tex="x" /> 从两侧趋于零时，<MathFormula tex="\displaystyle\lim_{x\to0}\frac{\sin x}{x}=1" />。求极限时取 <MathFormula tex="x\ne0" />。 <a class="tc" :href="replay(906)">15:06</a></p></div>
     <figure class="example-plot"><img src="../assets/plots/sine-and-line.svg" alt="正弦曲线与直线在坐标原点相遇，原点附近两者的纵坐标很接近"><figcaption>沿同一个横坐标比较曲线和直线的高度。第一重要极限说明，在原点附近，两者的高度之比趋于一。</figcaption></figure>
     <LessonExample label="板书辨析 · 趋近点改变">
@@ -119,6 +124,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=7&t=' 
 
   <section id="exponential-limit" data-group="第二重要极限">
     <h2>第二重要极限 · 底数与指数的配合</h2>
+    <PurposeCard ask="底数趋于一、指数趋于无穷，结果是一还是无穷？">两种趋势互相拉扯，单看哪一边都不对。这个极限给出基准答案 <MathFormula tex="e" />，连续复利、增长模型和许多幂指式都要用到它。</PurposeCard>
     <div class="theorem"><h3>第二重要极限及其等价形式</h3>
       <p>自然常数 <MathFormula tex="e\approx2.71828" />。以下极限描述同一个规律。 <a class="tc" :href="replay(2149)">35:49</a></p>
       <MathFormula display tex="\lim_{x\to\infty}\left(1+\frac1x\right)^x=e,\qquad \lim_{u\to0}(1+u)^{\frac1u}=e." />

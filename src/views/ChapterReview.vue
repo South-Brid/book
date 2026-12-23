@@ -1,12 +1,13 @@
 <script setup>
 import { nextTick, onMounted, shallowRef } from 'vue'
+import ReviewCards from '../components/ReviewCards.vue'
 import ReviewTable from '../components/ReviewTable.vue'
 
 const props = defineProps({ book: Object, group: Object })
-const tables = shallowRef(null)
+const review = shallowRef(null)
 
 onMounted(async () => {
-  tables.value = (await props.group.review()).default
+  review.value = await props.group.review()
   await nextTick()
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
 })
@@ -23,12 +24,16 @@ onMounted(async () => {
       <header class="reader-title">
         <div class="eyebrow">{{ book.title }} · 本章汇总</div>
         <h1>{{ group.name }}</h1>
-        <p>点击表中知识点，回到讲义对应段落。</p>
+        <p>每条先写它解决什么问题，再写条件，底色框里是结论。点击名称回到讲义。</p>
       </header>
-      <template v-if="tables">
+      <template v-if="review">
         <section v-for="lesson in group.lessons" :id="lesson.slug" :key="lesson.slug">
           <h2><RouterLink :to="lesson.path">{{ lesson.number }} · {{ lesson.title }}</RouterLink></h2>
-          <ReviewTable v-for="table in tables[lesson.slug]" :key="table.title" :table="table" :path="lesson.path" />
+          <ReviewCards :items="review.core[lesson.slug]" :path="lesson.path" />
+          <details class="review-more">
+            <summary>更多细节与易错点</summary>
+            <ReviewTable v-for="table in review.default[lesson.slug]" :key="table.title" :table="table" :path="lesson.path" />
+          </details>
         </section>
       </template>
       <p v-else>正在加载本章汇总…</p>

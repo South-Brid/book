@@ -16,6 +16,7 @@ try {
   const { books, groupLessons } = await server.ssrLoadModule('/src/course.js')
   const book = books.find(item => item.title === '高等数学')
   const { default: ReviewTable } = await server.ssrLoadModule('/src/components/ReviewTable.vue')
+  const { default: ReviewCards } = await server.ssrLoadModule('/src/components/ReviewCards.vue')
   const { default: MathFormula } = await server.ssrLoadModule('/src/components/MathFormula.vue')
   for (const group of groupLessons(book)) {
     if (!group.review) continue
@@ -23,7 +24,7 @@ try {
       ...lesson, file: files.find(file => file === lesson.number + ' ' + lesson.title + '.html'),
     }))
     if (!lessons.some(item => item.file)) continue
-    const tables = (await group.review()).default
+    const { default: tables, core } = await group.review()
     for (const current of lessons.filter(item => item.file)) {
       const url = new URL(current.file, folder)
       const source = await readFile(url, 'utf8')
@@ -31,14 +32,20 @@ try {
       for (const lesson of lessons) {
         const path = current === lesson ? '' : lesson.file
         content.push('<h3>' + lesson.number + ' · ' + lesson.title + '</h3>')
-        for (const block of tables[lesson.slug]) {
-          // 旧版第二课把奇偶性和周期性放在函数性质一节。
-          const rows = block.rows.map(([anchor, ...cells]) =>
-            [lesson.slug === 'functions' && anchor === 'parity' ? 'properties' : anchor, ...cells])
-          const app = createSSRApp(ReviewTable, { table: { ...block, rows }, offline: true, path })
+        // 旧版第二课把奇偶性和周期性放在函数性质一节。
+        const place = rows => rows.map(([anchor, ...cells]) =>
+          [lesson.slug === 'functions' && anchor === 'parity' ? 'properties' : anchor, ...cells])
+        const render = async (component, props) => {
+          const app = createSSRApp(component, { ...props, offline: true, path })
           app.component('MathFormula', MathFormula)
           content.push(await renderToString(app))
         }
+        await render(ReviewCards, { items: place(core[lesson.slug]) })
+        content.push('<details class="review-more"><summary>更多细节与易错点</summary>')
+        for (const block of tables[lesson.slug]) {
+          await render(ReviewTable, { table: { ...block, rows: place(block.rows) } })
+        }
+        content.push('</details>')
       }
       const start = '<!-- chapter-review -->'
       const end = '<!-- /chapter-review -->'
