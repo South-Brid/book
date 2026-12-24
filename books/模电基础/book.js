@@ -1,6 +1,6 @@
 export default {
   title: '模电基础', path: '/books/analog-electronics',
-  coverIntro: '观察半导体中的电子和空穴，理解二极管为何单向导电。',
+  coverIntro: '观察半导体中的电子和空穴，理解二极管导电与三极管放大。',
   author: '自编讲义', edition: '入门版', format: '交互图解',
   order: 3, mark: 'Si', colors: { accent: '#a44920', tint: '#fff2e8', deep: '#50250f' },
   lessons: [
@@ -33,6 +33,12 @@ export default {
       title: '稳压二极管',
       description: '利用反向击穿稳压，观察负载分流，计算限流电阻和最大管耗',
       load: () => import('./lessons/ZenerDiode.vue'),
+    },
+    {
+      slug: 'transistor', group: '第一章 半导体基础', number: '第六节',
+      title: '三极管的结构与直流放大倍数',
+      description: '认识三个区、两个结和三个电极，跟踪载流子，计算直流放大倍数并判断适用条件',
+      load: () => import('./lessons/Transistor.vue'),
     },
   ],
 }
