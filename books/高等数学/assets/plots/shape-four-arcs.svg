@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="475.2pt" height="126pt" viewBox="0 0 475.2 126" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 126 
+L 475.2 126 
+L 475.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 9.504 105.84 
+L 109.986819 105.84 
+L 109.986819 5.04 
+L 9.504 5.04 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="text_1">
+     <!-- $f'&gt;0,\ f''&gt;0$ -->
+     <g style="fill: #111a3d" transform="translate(26.47041 118.198281) scale(0.11 -0.11)">
+      <defs>
+       <path id="DejaVuSans-Oblique-66" d="M 3059 4863 
+L 2969 4384 
+L 2419 4384 
+Q 2106 4384 1964 4261 
+Q 1822 4138 1753 3809 
+L 1691 3500 
+L 2638 3500 
+L 2553 3053 
+L 1606 3053 
+L 1013 0 
+L 434 0 
+L 1031 3053 
+L 481 3053 
+L 563 3500 
+L 1113 3500 
+L 1159 3744 
+Q 1278 4363 1576 4613 
+Q 1875 4863 2516 4863 
+L 3059 4863 
+z
+" transform="scale(0.015625)"/>
+       <path id="Cmsy10-30" d="M 225 347 
+Q 184 359 184 409 
+L 966 3316 
+Q 1003 3434 1093 3506 
+Q 1184 3578 1300 3578 
+Q 1450 3578 1564 3479 
+Q 1678 3381 1678 3231 
+Q 1678 3166 1644 3084 
+L 488 319 
+Q 466 275 428 275 
+Q 394 275 320 306 
+Q 247 338 225 347 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-3e" d="M 678 3150 
+L 678 3719 
+L 4684 2266 
+L 4684 1747 
+L 678 294 
+L 678 863 
+L 3897 2003 
+L 678 3150 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-30" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-2c" d="M 750 794 
+L 1409 794 
+L 1409 256 
+L 897 -744 
+L 494 -744 
+L 750 256 
+L 750 794 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#DejaVuSans-Oblique-66" transform="translate(0 0.584375)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(42.652786 38.865625) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-3e" transform="translate(84.112747 0.584375)"/>
+      <use xlink:href="#DejaVuSans-30" transform="translate(187.384232 0.584375)"/>
+      <use xlink:href="#DejaVuSans-2c" transform="translate(251.007279 0.584375)"/>
+      <use xlink:href="#DejaVuSans-Oblique-66" transform="translate(334.747188 0.584375)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(377.399975 38.865625) scale(0.7)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(396.643139 38.865625) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-3e" transform="translate(438.1031 0.584375)"/>
+      <use xlink:href="#DejaVuSans-30" transform="translate(541.374584 0.584375)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_1">
+    <path d="M 21.098171 96.085161 
+L 25.37073 95.970826 
+L 29.643289 95.626849 
+L 33.915848 95.050277 
+L 38.188407 94.236047 
+L 42.460966 93.176753 
+L 46.345111 91.992655 
+L 50.229256 90.587831 
+L 54.1134 88.949736 
+L 57.997545 87.062511 
+L 61.881689 84.906039 
+L 65.377419 82.713881 
+L 68.873149 80.258893 
+L 72.368879 77.510216 
+L 75.476195 74.787866 
+L 78.583511 71.763758 
+L 81.302412 68.830439 
+L 84.021313 65.580561 
+L 86.740214 61.948718 
+L 89.070701 58.45978 
+L 91.401188 54.527855 
+L 93.34326 50.808822 
+L 95.285332 46.537957 
+L 96.83899 42.554409 
+L 98.004233 39.076436 
+L 98.392648 37.787214 
+L 98.392648 37.787214 
+" clip-path="url(#pada2eff665)" style="fill: none; stroke: #244eb4; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 9.504 105.84 
+L 9.504 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 109.986819 105.84 
+L 109.986819 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 9.504 105.84 
+L 109.986819 105.84 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 9.504 5.04 
+L 109.986819 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_7">
+    <path d="M 128.073727 105.84 
+L 228.556546 105.84 
+L 228.556546 5.04 
+L 128.073727 5.04 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="text_2">
+     <!-- $f'&lt;0,\ f''&gt;0$ -->
+     <g style="fill: #111a3d" transform="translate(145.040137 118.198281) scale(0.11 -0.11)">
+      <defs>
+       <path id="DejaVuSans-3c" d="M 4684 3150 
+L 1459 2003 
+L 4684 863 
+L 4684 294 
+L 678 1747 
+L 678 2266 
+L 4684 3719 
+L 4684 3150 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#DejaVuSans-Oblique-66" transform="translate(0 0.584375)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(42.652786 38.865625) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-3c" transform="translate(84.112747 0.584375)"/>
+      <use xlink:href="#DejaVuSans-30" transform="translate(187.384232 0.584375)"/>
+      <use xlink:href="#DejaVuSans-2c" transform="translate(251.007279 0.584375)"/>
+      <use xlink:href="#DejaVuSans-Oblique-66" transform="translate(334.747188 0.584375)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(377.399975 38.865625) scale(0.7)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(396.643139 38.865625) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-3e" transform="translate(438.1031 0.584375)"/>
+      <use xlink:href="#DejaVuSans-30" transform="translate(541.374584 0.584375)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4"/>
+   <g id="line2d_2">
+    <path d="M 216.962375 96.085161 
+L 212.689816 95.970826 
+L 208.417257 95.626849 
+L 204.144698 95.050277 
+L 199.872139 94.236047 
+L 195.59958 93.176753 
+L 191.715435 91.992655 
+L 187.831291 90.587831 
+L 183.947146 88.949736 
+L 180.063002 87.062511 
+L 176.178857 84.906039 
+L 172.683127 82.713881 
+L 169.187397 80.258893 
+L 165.691667 77.510216 
+L 162.584351 74.787866 
+L 159.477036 71.763758 
+L 156.758134 68.830439 
+L 154.039233 65.580561 
+L 151.320332 61.948718 
+L 148.989845 58.45978 
+L 146.659359 54.527855 
+L 144.717286 50.808822 
+L 142.775214 46.537957 
+L 141.221556 42.554409 
+L 140.056313 39.076436 
+L 139.667898 37.787214 
+L 139.667898 37.787214 
+" clip-path="url(#pdadccfe31f)" style="fill: none; stroke: #244eb4; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 128.073727 105.84 
+L 128.073727 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 228.556546 105.84 
+L 228.556546 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 128.073727 105.84 
+L 228.556546 105.84 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 128.073727 5.04 
+L 228.556546 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_12">
+    <path d="M 246.643454 105.84 
+L 347.126273 105.84 
+L 347.126273 5.04 
+L 246.643454 5.04 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="text_3">
+     <!-- $f'&gt;0,\ f''&lt;0$ -->
+     <g style="fill: #111a3d" transform="translate(263.609863 118.198281) scale(0.11 -0.11)">
+      <use xlink:href="#DejaVuSans-Oblique-66" transform="translate(0 0.584375)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(42.652786 38.865625) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-3e" transform="translate(84.112747 0.584375)"/>
+      <use xlink:href="#DejaVuSans-30" transform="translate(187.384232 0.584375)"/>
+      <use xlink:href="#DejaVuSans-2c" transform="translate(251.007279 0.584375)"/>
+      <use xlink:href="#DejaVuSans-Oblique-66" transform="translate(334.747188 0.584375)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(377.399975 38.865625) scale(0.7)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(396.643139 38.865625) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-3c" transform="translate(438.1031 0.584375)"/>
+      <use xlink:href="#DejaVuSans-30" transform="translate(541.374584 0.584375)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6"/>
+   <g id="line2d_3">
+    <path d="M 335.532102 14.794839 
+L 331.259543 14.909174 
+L 326.986984 15.253151 
+L 322.714425 15.829723 
+L 318.441866 16.643953 
+L 314.169307 17.703247 
+L 310.285162 18.887345 
+L 306.401018 20.292169 
+L 302.516873 21.930264 
+L 298.632728 23.817489 
+L 294.748584 25.973961 
+L 291.252854 28.166119 
+L 287.757124 30.621107 
+L 284.261394 33.369784 
+L 281.154078 36.092134 
+L 278.046762 39.116242 
+L 275.327861 42.049561 
+L 272.60896 45.299439 
+L 269.890059 48.931282 
+L 267.559572 52.42022 
+L 265.229085 56.352145 
+L 263.287013 60.071178 
+L 261.344941 64.342043 
+L 259.791283 68.325591 
+L 258.62604 71.803564 
+L 258.237625 73.092786 
+L 258.237625 73.092786 
+" clip-path="url(#pc36baa5a4b)" style="fill: none; stroke: #b03923; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 246.643454 105.84 
+L 246.643454 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 347.126273 105.84 
+L 347.126273 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 246.643454 105.84 
+L 347.126273 105.84 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 246.643454 5.04 
+L 347.126273 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_17">
+    <path d="M 365.213181 105.84 
+L 465.696 105.84 
+L 465.696 5.04 
+L 365.213181 5.04 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_7">
+    <g id="text_4">
+     <!-- $f'&lt;0,\ f''&lt;0$ -->
+     <g style="fill: #111a3d" transform="translate(382.17959 118.198281) scale(0.11 -0.11)">
+      <use xlink:href="#DejaVuSans-Oblique-66" transform="translate(0 0.584375)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(42.652786 38.865625) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-3c" transform="translate(84.112747 0.584375)"/>
+      <use xlink:href="#DejaVuSans-30" transform="translate(187.384232 0.584375)"/>
+      <use xlink:href="#DejaVuSans-2c" transform="translate(251.007279 0.584375)"/>
+      <use xlink:href="#DejaVuSans-Oblique-66" transform="translate(334.747188 0.584375)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(377.399975 38.865625) scale(0.7)"/>
+      <use xlink:href="#Cmsy10-30" transform="translate(396.643139 38.865625) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-3c" transform="translate(438.1031 0.584375)"/>
+      <use xlink:href="#DejaVuSans-30" transform="translate(541.374584 0.584375)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_8"/>
+   <g id="line2d_4">
+    <path d="M 376.807352 14.794839 
+L 381.079911 14.909174 
+L 385.35247 15.253151 
+L 389.625029 15.829723 
+L 393.897588 16.643953 
+L 398.170147 17.703247 
+L 402.054292 18.887345 
+L 405.938436 20.292169 
+L 409.822581 21.930264 
+L 413.706725 23.817489 
+L 417.59087 25.973961 
+L 421.0866 28.166119 
+L 424.58233 30.621107 
+L 428.07806 33.369784 
+L 431.185376 36.092134 
+L 434.292691 39.116242 
+L 437.011593 42.049561 
+L 439.730494 45.299439 
+L 442.449395 48.931282 
+L 444.779882 52.42022 
+L 447.110368 56.352145 
+L 449.052441 60.071178 
+L 450.994513 64.342043 
+L 452.548171 68.325591 
+L 453.713414 71.803564 
+L 454.101829 73.092786 
+L 454.101829 73.092786 
+" clip-path="url(#pc6a36bc6bd)" style="fill: none; stroke: #b03923; stroke-width: 2.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 365.213181 105.84 
+L 365.213181 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 465.696 105.84 
+L 465.696 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 365.213181 105.84 
+L 465.696 105.84 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 365.213181 5.04 
+L 465.696 5.04 
+" style="fill: none; stroke: #d5d9e4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pada2eff665">
+   <rect x="9.504" y="5.04" width="100.482819" height="100.8"/>
+  </clipPath>
+  <clipPath id="pdadccfe31f">
+   <rect x="128.073727" y="5.04" width="100.482819" height="100.8"/>
+  </clipPath>
+  <clipPath id="pc36baa5a4b">
+   <rect x="246.643454" y="5.04" width="100.482819" height="100.8"/>
+  </clipPath>
+  <clipPath id="pc6a36bc6bd">
+   <rect x="365.213181" y="5.04" width="100.482819" height="100.8"/>
+  </clipPath>
+ </defs>
+</svg>

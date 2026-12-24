@@ -94,6 +94,11 @@ const lessons = [
     description: '用高次多项式逼近函数、两种余项、七个常用展开式，求极限与证明不等式',
     load: () => import('./lessons/Taylor.vue'),
   },
+  {
+    slug: 'monotonicity-concavity', group: '微分中值定理与导数的应用', number: '第十九课', title: '单调性与凹凸性', duration: '1:26:40',
+    description: '用一阶导数判断升降、用二阶导数判断凹凸，求单调区间与拐点，证明不等式',
+    load: () => import('./lessons/MonotonicityConcavity.vue'),
+  },
 ]
 
 export default {
